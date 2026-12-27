@@ -346,9 +346,10 @@ function parts() {
     '<li><a href="/experience"><span class="pl-title">Experience</span></a><p>Product Manager, Project Manager and earlier roles.</p></li>' +
     '<li><a href="/writing"><span class="pl-title">Writing</span></a><p>Recent LinkedIn posts.</p></li>' +
     '<li><a href="/contact"><span class="pl-title">Contact</span></a><p>Email, LinkedIn and a message form.</p></li></ul></section>\n';
-  const title = clip(stripTags(seoHome.title || NAME + ' | Product & Project Manager, Dhaka'), 60);
+  // Name first so searches for the name match; keeps the role and country words people search for.
+  const title = clip(NAME + ' | Product & Project Manager, Bangladesh', 60);
   const desc = clip(stripTags(seoHome.description || 'Product Manager and Project Manager in Dhaka. Case studies in fintech, healthtech and AI-enabled products.'), 155);
-  const person = { '@context': 'https://schema.org', '@type': 'Person', '@id': personId, name: NAME, jobTitle: 'Product Manager', description: desc, url: SITE + '/', sameAs: [LINKEDIN, GITHUB].filter(Boolean), address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' }, knowsAbout: skillsAll.slice(0, 30) };
+  const person = { '@context': 'https://schema.org', '@type': 'Person', '@id': personId, name: NAME, alternateName: ['Hasibul Hossain', 'Hasib Hossain', 'hasibcuetmie'], jobTitle: 'Product Manager', worksFor: { '@type': 'Organization', name: 'Celloscope' }, description: desc, url: SITE + '/', sameAs: [LINKEDIN, GITHUB].filter(Boolean), address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' }, knowsAbout: skillsAll.slice(0, 30) };
   const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: NAME + ' | Portfolio', url: SITE + '/', inLanguage: 'en', publisher: { '@id': personId } };
   const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': SITE + '/#profile', url: SITE + '/', name: title, description: desc, inLanguage: 'en', isPartOf: { '@id': SITE + '/#website' }, mainEntity: { '@id': personId }, dateModified: TODAY };
   const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Selected work', itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: p.abs })) };
