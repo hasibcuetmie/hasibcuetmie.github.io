@@ -325,14 +325,22 @@ function parts() {
   const crumb = (name, url) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name, item: url }] });
   const sub = (name, slugPath, title, description, bodyHtml, nav) => page({ title, description, canonical: SITE + '/' + slugPath, ogType: 'website', ogAlt: NAME + ', ' + name, jsonld: [crumb(name, SITE + '/' + slugPath), { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: SITE + '/' + slugPath, isPartOf: { '@id': SITE + '/#website' }, about: personRef, inLanguage: 'en' }] }, bodyHtml, slugPath, nav);
 
+  // ----- organisations worked with (logo where an official one is available, otherwise the name as text) -----
+  const CLIENT_NAMES = ['AB Bank', 'Apon Bazaar', 'RevoGlobal', 'Gigly Tech', 'Monifly', 'Zoober Pay', 'TalkRemit', 'Celloscope', 'Brain Station 23', 'TS4U'];
+  let logoMap = {};
+  try { logoMap = JSON.parse(require('fs').readFileSync(path.join(ROOT, 'logos', 'manifest.json'), 'utf8')); } catch (e) { logoMap = {}; }
+  const clientsHtml = '<section class="block container worked-with" aria-labelledby="ww-title"><h2 id="ww-title">Worked with</h2><ul class="clients">' +
+    CLIENT_NAMES.map((n) => { const l = logoMap[n]; return '<li class="client' + (l ? ' client--logo' : '') + '">' + (l ? '<img src="/logos/' + l.file + '" alt="' + esc(n) + '" width="' + l.w + '" height="' + l.h + '" loading="lazy" decoding="async">' : '<span>' + esc(n) + '</span>') + '</li>'; }).join('') +
+    '</ul></section>\n';
+
   // ----- home (short) -----
   const featured = projects.slice(0, 4);
   const homeBody =
     '<section class="intro container"><h1 class="home-title" id="hero-title">' + esc(homeTitleText) + '</h1>' +
     '<p class="lead">' + esc(seoHome.lead || scrub(hero.intro)) + '</p>' +
     '<dl class="facts">' + meta.map((m) => '<div><dt>' + m[0] + '</dt><dd>' + esc(m[1]) + '</dd></div>').join('') + '</dl>' +
-    '<p class="home-links"><a href="/work">See my work</a> <a href="/contact">Get in touch</a> <a href="' + RESUME_URL + '" download rel="noopener">Resume (PDF)</a></p></section>\n' +
-    '<section class="block container" aria-labelledby="featured-title"><h2 id="featured-title">Selected work</h2>' + plainRows(featured) + '<p class="more"><a href="/work">All ' + projects.length + ' projects</a></p></section>\n' +
+    '<p class="home-links"><a href="/work">See my work</a> <a href="/contact">Get in touch</a> <a href="' + RESUME_URL + '" download rel="noopener">Resume (PDF)</a></p></section>\n' + clientsHtml +
+        '<section class="block container" aria-labelledby="featured-title"><h2 id="featured-title">Selected work</h2>' + plainRows(featured) + '<p class="more"><a href="/work">All ' + projects.length + ' projects</a></p></section>\n' +
     '<section class="block container" aria-labelledby="more-title"><h2 id="more-title">More</h2><ul class="plain-list plain-list--links">' +
     '<li><a href="/about"><span class="pl-title">How I work</span></a><p>My approach in seven stages, the five things I am used for, and the tools and domains I know.</p></li>' +
     '<li><a href="/experience"><span class="pl-title">Experience</span></a><p>Product Manager, Project Manager and earlier roles.</p></li>' +
@@ -354,7 +362,7 @@ function parts() {
 
   // ----- /experience -----
   out['experience'] = sub('Experience', 'experience', 'Experience | ' + NAME, 'Product Manager, Project Manager and earlier roles, with responsibilities and key contributions.',
-    pageHead('Experience', sec('experience').subtitle) + '<section class="block container"><ol class="timeline">\n' + tl + '\n</ol></section>\n', 'experience');
+    pageHead('Experience', sec('experience').subtitle) + '<section class="block container"><ol class="timeline">\n' + tl + '\n</ol></section>\n' + clientsHtml, 'experience');
 
   // ----- /about (how I work + expertise) -----
   out['about'] = sub('About', 'about', 'How I work | ' + NAME, 'My product and delivery approach in seven stages, what I am used for, and the domains and tools I know.',
