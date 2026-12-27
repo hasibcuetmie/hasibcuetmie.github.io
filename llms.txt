@@ -13,6 +13,7 @@
 - [How I work](https://hasibcuetmie.github.io/about): approach, strengths, domains and tools
 - [Experience](https://hasibcuetmie.github.io/experience): roles, responsibilities and organisations worked with
 - [Writing](https://hasibcuetmie.github.io/writing): LinkedIn posts on product and project management
+- [Fintech product management](https://hasibcuetmie.github.io/fintech-product-management): banking, payments, lending and compliance projects
 - [Contact](https://hasibcuetmie.github.io/contact): email, LinkedIn and a message form
 
 ## Elsewhere
