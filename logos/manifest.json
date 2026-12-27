@@ -1,0 +1,27 @@
+{
+ "AB Bank": {
+  "file": "ab-bank.png",
+  "w": 221,
+  "h": 59
+ },
+ "RevoGlobal": {
+  "file": "revoglobal.svg",
+  "w": 151,
+  "h": 46
+ },
+ "Monifly": {
+  "file": "monifly.png",
+  "w": 1600,
+  "h": 395
+ },
+ "Zoober Pay": {
+  "file": "zoober-pay.png",
+  "w": 117,
+  "h": 48
+ },
+ "Brain Station 23": {
+  "file": "brain-station-23.webp",
+  "w": 1017,
+  "h": 129
+ }
+}
