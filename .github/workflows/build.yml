@@ -1,0 +1,69 @@
+name: Rebuild from CMS
+
+# Repo: Hasib-shohag/Hasib-shohag.github.io (GitHub Pages, deploy from branch main, folder /root)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+  push:
+    paths:
+      - 'src/**'
+      - 'cms-fallback/**'
+
+permissions:
+  contents: write
+
+# One rebuild at a time; a newer run waits instead of cancelling a push in progress.
+concurrency:
+  group: rebuild-from-cms
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Static assets are committed by hand in the repo root and are never generated or overwritten.
+      # build.js reads fonts.css from the repo root (src/../fonts.css) and inlines it.
+      - name: Check static assets are present
+        run: |
+          missing=0
+          for f in fonts.css style.css site.js og.png favicon.svg favicon-32.png apple-touch-icon.png inter-var.woff2; do
+            [ -f "$f" ] || { echo "Missing static asset: $f"; missing=1; }
+          done
+          [ "$missing" = 0 ]
+
+      - name: Build pages from the CMS
+        env:
+          # Public values (Supabase URL and publishable key). Repository VARIABLES, not secrets.
+          # The fallback is the same public pair that the live site already ships in every page.
+          PF_SUPABASE_URL: ${{ vars.PF_SUPABASE_URL || 'https://euzioitdlrtsklpqkbco.supabase.co' }}
+          PF_SUPABASE_KEY: ${{ vars.PF_SUPABASE_KEY || 'sb_publishable_b80N8ftCbFjQlBeRomv-TA_5wYd2UYh' }}
+        run: |
+          # Build into a temporary folder first. The build renders everything in memory and exits 1
+          # (writes nothing) if the CMS is empty or unreachable; a failed job never touches the repo,
+          # so the live site keeps its last good version.
+          node src/build.js --source=db --out="$RUNNER_TEMP/site"
+          # Only after a good build: drop old case-study pages (so an unpublished project disappears)
+          # and copy the generated files into the repo root (extensionless URLs need them at the root).
+          rm -f work-*.html
+          cp "$RUNNER_TEMP"/site/*.html "$RUNNER_TEMP"/site/sitemap.xml "$RUNNER_TEMP"/site/robots.txt .
+
+      - name: Commit and push if pages changed
+        run: |
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Stage only the generated files, never anything else.
+          git add -A -- index.html work.html about.html experience.html writing.html contact.html 404.html 'work-*.html' sitemap.xml robots.txt
+          if git diff --cached --quiet; then
+            echo 'No changes. Nothing to commit.'
+          else
+            git commit -m 'Rebuild from CMS'
+            git push
+          fi
