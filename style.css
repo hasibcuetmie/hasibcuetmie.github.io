@@ -344,11 +344,23 @@ html.cmdk-lock{overflow:hidden}
 .site-header{--bg:var(--sbg);--ink:var(--sink);--mut:var(--smut);--line:var(--sline);--acc:var(--sacc);--oa:var(--soa);color:var(--ink)}
 .case>.container:first-child{--bg:var(--sbg);--ink:var(--sink);--mut:var(--smut);--line:var(--sline);--acc:var(--sacc);background:var(--bg);color:var(--ink);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.js .stage:focus-within,.js .tl-item:focus-within,.js .overview-item:focus-within,.js .post:focus-within,.js .plain-list--links>li:focus-within,.js .page-head+.block>.plain-list>li:focus-within,.js .case-section h2:focus-within{animation:none}}}
-/* Calmer type scale (27 Dec 2026): large display text reduced so intro and facts fit the first screen */
-.home-title{font-size:clamp(2.2rem,4.6vw,4.6rem);line-height:1;letter-spacing:-.045em;max-width:22ch}
-.page-title{font-size:clamp(2.6rem,8vw,6.5rem)}
-.plain-list--links .pl-title{font-size:clamp(2rem,5.5vw,4.5rem)}
-.footer-tagline{font-size:clamp(1.8rem,4vw,3.4rem)}
-[aria-labelledby="featured-title"] .pl-title{font-size:clamp(1.6rem,1rem + 2vw,2.9rem)}
-.tl-role{font-size:clamp(1.8rem,1rem + 3vw,3.2rem)}
-.case-title{font-size:clamp(2rem,1rem + 3.6vw,4rem)}
+
+/* Consistent type scale (27 Dec 2026): one size per role on every page */
+.home-title,.page-title{font-size:clamp(2.1rem,1.5rem + 2.6vw,4rem);line-height:1;letter-spacing:-.045em}
+.home-title{max-width:22ch}
+.case-title{font-size:clamp(1.9rem,1.4rem + 2.2vw,3.4rem);line-height:1.04}
+.lead,.intro .lead{font-size:clamp(1.05rem,1rem + .3vw,1.25rem)}
+h2,.case-section h2{font-size:clamp(1.4rem,1.1rem + 1.1vw,2.1rem)}
+.pl-title,[aria-labelledby="featured-title"] .pl-title,.plain-list--links .pl-title{font-size:clamp(1.4rem,1rem + 1.6vw,2.4rem)}
+.tl-role{font-size:clamp(1.5rem,1rem + 1.6vw,2.4rem)}
+.tl-company{font-size:clamp(1rem,.95rem + .3vw,1.2rem)}
+.stage h3,.overview-item h3{font-size:clamp(1.15rem,1rem + .6vw,1.6rem)}
+.expertise-group summary h3{font-size:clamp(1.1rem,1rem + .4vw,1.35rem)}
+.post-title,.pager-title{font-size:clamp(1.1rem,1rem + .6vw,1.5rem)}
+.contact-copy>p,.links a,.links li{font-size:clamp(1.05rem,1rem + .4vw,1.3rem)}
+.footer-tagline{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.6rem)}
+.pullquote{font-size:clamp(1.3rem,1rem + 1vw,2rem)}
+.case-callout p{font-size:clamp(1.1rem,1rem + .5vw,1.4rem)}
+/* Avatar in the nav replaces the accent square */
+.brand::before{display:none}
+.brand-avatar{display:block;width:34px;height:34px;border-radius:50%;margin-right:.6rem;flex:none}
