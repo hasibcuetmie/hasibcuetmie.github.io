@@ -1,4 +1,4 @@
-﻿/* Portfolio scripts. Plain multi-page site, no dependencies. Each feature is isolated. */
+/* Portfolio scripts. Plain multi-page site, no dependencies. Each feature is isolated. */
 (function () {
   'use strict';
 
@@ -372,4 +372,35 @@
       });
     });
   });
-})();
+
+  /* ---------- motion: header auto-hide, started after load, in idle time ---------- */
+  safe(function () {
+    var hdr = $('#site-header');
+    if (!hdr || mq('(prefers-reduced-motion: reduce)').matches) return;
+    function start() {
+      var last = window.pageYOffset || 0, busy = false, mn = $('#mobile-nav');
+      function upd() {
+        busy = false;
+        var y = window.pageYOffset || 0, d = y - last;
+        if (y < 80) hdr.classList.remove('is-hid');
+        else if (Math.abs(d) > 8) hdr.classList.toggle('is-hid', d > 0 && !(mn && mn.open));
+        last = y;
+      }
+      window.addEventListener('scroll', function () { if (!busy) { busy = true; window.requestAnimationFrame(upd); } }, { passive: true });
+    }
+    function idle() { (window.requestIdleCallback ? window.requestIdleCallback(start) : setTimeout(start, 200)); }
+    if (doc.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+  });
+
+  /* pinned scene: keyboard focus on a card scrolls the page so that the card is on screen */
+  safe(function () {
+    var sec = $('[aria-labelledby="featured-title"]');
+    if (!sec) return;
+    sec.addEventListener('focusin', function (e) {
+      var li = e.target.closest && e.target.closest('li'), ul = li && li.parentNode;
+      if (!ul || window.getComputedStyle(ul).position !== 'sticky') return;
+      var n = ul.children.length, i = Array.prototype.indexOf.call(ul.children, li);
+      var top = sec.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo(0, top + (sec.offsetHeight - window.innerHeight) * (n > 1 ? i / (n - 1) : 0));
+    });
+  });})();
