@@ -133,7 +133,7 @@ const ICON = '<svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" f
 
 const MENU_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 const FONTS_INLINE = (() => { try { const fs_ = require('fs'), p_ = require('path'); const f_ = [p_.join(__dirname, '..', 'fonts.css'), p_.join(__dirname, '..', 'dist', 'fonts.css')].find((x) => fs_.existsSync(x)); return fs_.readFileSync(f_, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').trim(); } catch (e) { return ''; } })();
-const RESUME_URL = 'https://github.com/hasibcuetmie/Resume/raw/main/CV_Md_Hasibul_Hossain.pdf';
+const RESUME_URL = 'https://drive.google.com/uc?export=download&id=1kD3D9PBvH8PyprbHZMVgRpLBuR04xfip';
 const MOBILE_NAV = (cur) => '<details class="mobile-nav" id="mobile-nav"><summary class="icon-btn" aria-label="Menu">' + MENU_ICON + '</summary><nav aria-label="Mobile">' + NAV.map((n) => '<a href="' + n[2] + '" data-nav="' + n[0] + '"' + (cur === n[0] ? ' aria-current="page"' : '') + '>' + n[1] + '</a>').join('') + '<a href="mailto:' + esc(EMAIL) + '">Email me</a><a href="' + RESUME_URL + '" download rel="noopener">Download resume</a><a href="' + esc(LINKEDIN) + '" rel="me noopener" target="_blank">LinkedIn</a></nav></details>';
 function header(cur) {
   return '<a class="skip-link" href="#main">Skip to content</a>\n' +
@@ -330,7 +330,7 @@ function parts() {
   let logoMap = {};
   try { logoMap = JSON.parse(require('fs').readFileSync(path.join(ROOT, 'logos', 'manifest.json'), 'utf8')); } catch (e) { logoMap = {}; }
   const clientsHtml = '<section class="block container worked-with" aria-labelledby="ww-title"><h2 id="ww-title">Worked with</h2><ul class="clients">' +
-    CLIENT_NAMES.map((n) => { const l = logoMap[n]; return '<li class="client' + (l ? ' client--logo' : '') + '">' + (l ? '<img src="/logos/' + l.file + '" alt="' + esc(n) + '" width="' + l.w + '" height="' + l.h + '" loading="lazy" decoding="async">' : '<span>' + esc(n) + '</span>') + '</li>'; }).join('') +
+    CLIENT_NAMES.map((n) => { const l = logoMap[n]; if (l && l.icon) return '<li class="client client--icon"><img src="/logos/' + l.file + '" alt="" width="' + l.w + '" height="' + l.h + '" loading="lazy" decoding="async"><span>' + esc(n) + '</span></li>'; return '<li class="client' + (l ? ' client--logo' : '') + '">' + (l ? '<img src="/logos/' + l.file + '" alt="' + esc(n) + '" width="' + l.w + '" height="' + l.h + '" loading="lazy" decoding="async">' : '<span>' + esc(n) + '</span>') + '</li>'; }).join('') +
     '</ul></section>\n';
 
   // ----- home (short) -----
