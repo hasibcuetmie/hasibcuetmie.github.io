@@ -307,7 +307,7 @@ function parts() {
   const ct = C('contact');
   const skillsAll = [].concat.apply([], groups.map((g) => arr(g.items).filter((x) => typeof x === 'string')));
   const homeBase = stripTags(seoHome.h1 || 'Product Manager and Project Manager for fintech, healthtech and AI-enabled products');
-  const homeTitleText = homeBase.indexOf(NAME) === 0 ? homeBase : NAME + ': ' + homeBase;
+  const homeTitleText = homeBase;
 
   // compact project list used on home (first 4) and on /work (all)
   const plainRows = (list) => '<ul class="plain-list">' + list.map((p) =>
