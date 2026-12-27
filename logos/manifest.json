@@ -23,5 +23,23 @@
   "file": "brain-station-23.webp",
   "w": 1017,
   "h": 129
+ },
+ "Apon Bazaar": {
+  "file": "apon-bazaar.png",
+  "w": 228,
+  "h": 228,
+  "icon": true
+ },
+ "TalkRemit": {
+  "file": "talkremit.webp",
+  "w": 240,
+  "h": 240,
+  "icon": true
+ },
+ "Celloscope": {
+  "file": "celloscope.png",
+  "w": 294,
+  "h": 294,
+  "icon": true
  }
 }
