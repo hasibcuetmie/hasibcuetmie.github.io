@@ -306,13 +306,14 @@ function parts() {
 
   const ct = C('contact');
   const skillsAll = [].concat.apply([], groups.map((g) => arr(g.items).filter((x) => typeof x === 'string')));
-  const homeTitleText = stripTags(seoHome.h1 || 'Product Manager and Project Manager for fintech, healthtech and AI-enabled products');
+  const homeBase = stripTags(seoHome.h1 || 'Product Manager and Project Manager for fintech, healthtech and AI-enabled products');
+  const homeTitleText = homeBase.indexOf(NAME) === 0 ? homeBase : NAME + ': ' + homeBase;
 
   // compact project list used on home (first 4) and on /work (all)
   const plainRows = (list) => '<ul class="plain-list">' + list.map((p) =>
     '<li><a href="' + p.url + '"><span class="pl-title">' + esc(p.title) + '</span><span class="pl-meta">' + esc(p.role) + ', ' + esc(p.year) + '</span></a>' +
     '<p>' + esc(firstSentence(scrub(p.cs.overview || '')) || firstSentence(p.problem)) + '</p></li>').join('') + '</ul>';
-  const contactBlock = '<p>' + esc(ct.connect_text || '') + '</p>' +
+  const contactBlock = '<p>I am a product manager and project manager based in Dhaka, Bangladesh. I have worked on fintech, digital banking, remittance, lending and healthcare products, and I am open to remote conversations.</p><p>' + esc(ct.connect_text || '') + '</p>' +
     '<ul class="links"><li><a href="mailto:' + esc(EMAIL) + '">' + esc(EMAIL) + '</a></li><li><a href="' + RESUME_URL + '" download rel="noopener">Download resume (PDF)</a></li><li><a href="' + esc(LINKEDIN) + '" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="' + esc(GITHUB) + '" rel="me noopener" target="_blank">GitHub</a></li><li>' + esc(LOCATION) + '</li></ul>';
   const formHtml = '<form id="contact-form" novalidate><div class="field"><label for="cf-name">Your name</label><input id="cf-name" name="name" type="text" autocomplete="name" autocapitalize="words" required></div>' +
     '<div class="field"><label for="cf-email">Your email</label><input id="cf-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></div>' +
@@ -337,7 +338,7 @@ function parts() {
   const featured = projects.slice(0, 4);
   const homeBody =
     '<section class="intro container"><h1 class="home-title" id="hero-title">' + esc(homeTitleText) + '</h1>' +
-    '<p class="lead">' + esc(seoHome.lead || scrub(hero.intro)) + '</p>' +
+    '<p class="lead">' + esc((function () { const l = String(seoHome.lead || scrub(hero.intro) || '').trim(); return /Bangladesh/.test(l) ? l : l + ' Based in Dhaka, Bangladesh.'; })()) + '</p>' +
     '<dl class="facts">' + meta.map((m) => '<div><dt>' + m[0] + '</dt><dd>' + esc(m[1]) + '</dd></div>').join('') + '</dl>' +
     '<p class="home-links"><a href="/work">See my work</a> <a href="/contact">Get in touch</a> <a href="' + RESUME_URL + '" download rel="noopener">Resume (PDF)</a></p></section>\n' + clientsHtml +
         '<section class="block container" aria-labelledby="featured-title"><h2 id="featured-title">Selected work</h2>' + plainRows(featured) + '<p class="more"><a href="/work">All ' + projects.length + ' projects</a></p></section>\n' +
@@ -345,6 +346,7 @@ function parts() {
     '<li><a href="/about"><span class="pl-title">How I work</span></a><p>My approach in seven stages, the five things I am used for, and the tools and domains I know.</p></li>' +
     '<li><a href="/experience"><span class="pl-title">Experience</span></a><p>Product Manager, Project Manager and earlier roles.</p></li>' +
     '<li><a href="/writing"><span class="pl-title">Writing</span></a><p>Recent LinkedIn posts.</p></li>' +
+    '<li><a href="/fintech-product-management"><span class="pl-title">Fintech product management</span></a><p>Banking, payments, lending and compliance projects, with case studies.</p></li>' +
     '<li><a href="/contact"><span class="pl-title">Contact</span></a><p>Email, LinkedIn and a message form.</p></li></ul></section>\n';
   // Name first so searches for the name match; keeps the role and country words people search for.
   const title = clip(NAME + ' | Product & Project Manager, Bangladesh', 60);
@@ -374,11 +376,19 @@ function parts() {
 
   // ----- /writing -----
   out['writing'] = sub('Writing', 'writing', 'Writing | ' + NAME, 'Recent LinkedIn posts by Md Hasibul Hossain on product management, project management and delivery in fintech and healthtech.',
-    pageHead('Writing', sec('blog').subtitle) + '<section class="block container"><ul class="post-list" id="post-list">\n' + posts + '\n</ul></section>\n', 'writing');
+    pageHead('Writing', sec('blog').subtitle) + '<section class="block container"><p class="section-sub">Short posts I wrote on LinkedIn about product decisions, project delivery, and fintech and healthtech work.</p><ul class="post-list" id="post-list">\n' + posts + '\n</ul></section>\n', 'writing');
 
   // ----- /contact -----
   out['contact'] = sub('Contact', 'contact', 'Contact | ' + NAME, 'Email, LinkedIn and a message form for product and project management work in fintech, healthtech and AI.',
     pageHead('Contact') + '<section class="block container contact-grid"><div class="contact-copy">' + contactBlock + '</div>' + formHtml + '</section>\n', 'contact');
+  const fin = projects.filter((p) => /bank|remittance|wallet|credit|microfinance|AML|CFT|payment|payout|lending|loan/i.test(p.title));
+  if (fin.length) {
+    out['fintech-product-management'] = sub('Fintech product management', 'fintech-product-management', 'Fintech Product Manager in Bangladesh | ' + NAME, 'Fintech and banking product and project management by ' + NAME + ': digital banking, remittance, wallets, lending and compliance, each with a case study.',
+      pageHead('Fintech product and project management', 'Banking, payments, lending and compliance projects I have worked on.') +
+      '<section class="block container prose"><p>I am ' + esc(NAME) + ', a product manager and project manager in Dhaka, Bangladesh. These are the fintech and banking projects I have worked on, from retail and corporate internet banking to remittance and wallets, credit and microfinance, and audit and compliance. Each one links to a full case study with the problem, my role and the outcome.</p>' +
+      '<p>For my roles and dates see <a href="/experience">Experience</a>, for how I run delivery see <a href="/about">How I work</a>, or <a href="/contact">get in touch</a>.</p></section>\n' +
+      '<section class="block container">' + plainRows(fin) + '</section>\n', 'work');
+  }
   return out;
 }
 
@@ -426,7 +436,7 @@ function work(p, i) {
   const article = { '@context': 'https://schema.org', '@type': 'Article', mainEntityOfPage: p.abs, headline: clip(stripTags(p.h1), 110), description: p.desc, author: personRef, publisher: personRef, url: p.abs, image: OG_IMAGE, inLanguage: 'en', keywords: p.keywords.join(', ') };
   if (yr) article.datePublished = yr[0] + '-01-01';
   article.dateModified = TODAY;
-  return page({ title: stripTags(p.pageTitle), description: p.desc, canonical: p.abs, ogType: 'article', ogAlt: stripTags((p.seo && p.seo.ogAlt) || p.title + ' case study by ' + NAME), jsonld: [crumbs, article] }, body, 'work', 'work');
+  return page({ title: stripTags(p.pageTitle).replace(/\|\s*Hasibul(\s+Hossain)?\s*$/, '| ' + NAME), description: p.desc, canonical: p.abs, ogType: 'article', ogAlt: stripTags((p.seo && p.seo.ogAlt) || p.title + ' case study by ' + NAME), jsonld: [crumbs, article] }, body, 'work', 'work');
 }
 
 function notFound() {
@@ -441,7 +451,7 @@ const pg = parts();
 const outputs = Object.keys(pg).map((k) => [k + '.html', pg[k]]);
 projects.forEach((p, i) => outputs.push(['work-' + p.slug + '.html', work(p, i)]));
 outputs.push(['404.html', notFound()]);
-const urls = [SITE + '/'].concat(['work', 'about', 'experience', 'writing', 'contact'].map((k) => SITE + '/' + k), projects.map((p) => p.abs));
+const urls = [SITE + '/'].concat(['work', 'about', 'experience', 'writing', 'contact'].concat(pg['fintech-product-management'] ? ['fintech-product-management'] : []).map((k) => SITE + '/' + k), projects.map((p) => p.abs));
 outputs.push(['sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map((u, i) => '  <url><loc>' + esc(u) + '</loc><lastmod>' + TODAY + '</lastmod><changefreq>' + (i ? 'yearly' : 'monthly') + '</changefreq><priority>' + (i ? '0.7' : '1.0') + '</priority></url>').join('\n') + '\n</urlset>\n']);
 outputs.push(['robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n']);
