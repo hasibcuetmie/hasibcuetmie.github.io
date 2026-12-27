@@ -1,6 +1,6 @@
 name: Rebuild from CMS
 
-# Repo: Hasib-shohag/Hasib-shohag.github.io (GitHub Pages, deploy from branch main, folder /root)
+# Repo: hasibcuetmie/hasibcuetmie.github.io (GitHub Pages, deploy from branch main, folder /root)
 on:
   workflow_dispatch:
   schedule:
