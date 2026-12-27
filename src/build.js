@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, '..');
 const argVal = (n) => { const h = process.argv.find((a) => a.startsWith('--' + n + '=')); return h ? h.slice(n.length + 3) : null; };
 const DIST = path.resolve(process.cwd(), argVal('out') || 'dist');
 const STATIC_FROM = argVal('static-from') ? path.resolve(process.cwd(), argVal('static-from')) : null;
-const SITE = 'https://hasib-shohag.github.io';
+const SITE = 'https://hasibcuetmie.github.io';
 
 main().catch((e) => { console.error('BUILD FAILED, output left untouched:', e && e.message ? e.message : e); process.exit(1); });
 
@@ -133,7 +133,7 @@ const ICON = '<svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" f
 
 const MENU_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 const FONTS_INLINE = (() => { try { const fs_ = require('fs'), p_ = require('path'); const f_ = [p_.join(__dirname, '..', 'fonts.css'), p_.join(__dirname, '..', 'dist', 'fonts.css')].find((x) => fs_.existsSync(x)); return fs_.readFileSync(f_, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').trim(); } catch (e) { return ''; } })();
-const RESUME_URL = 'https://github.com/Hasib-shohag/Resume/raw/main/CV_Md_Hasibul_Hossain.pdf';
+const RESUME_URL = 'https://github.com/hasibcuetmie/Resume/raw/main/CV_Md_Hasibul_Hossain.pdf';
 const MOBILE_NAV = (cur) => '<details class="mobile-nav" id="mobile-nav"><summary class="icon-btn" aria-label="Menu">' + MENU_ICON + '</summary><nav aria-label="Mobile">' + NAV.map((n) => '<a href="' + n[2] + '" data-nav="' + n[0] + '"' + (cur === n[0] ? ' aria-current="page"' : '') + '>' + n[1] + '</a>').join('') + '<a href="mailto:' + esc(EMAIL) + '">Email me</a><a href="' + RESUME_URL + '" download rel="noopener">Download resume</a><a href="' + esc(LINKEDIN) + '" rel="me noopener" target="_blank">LinkedIn</a></nav></details>';
 function header(cur) {
   return '<a class="skip-link" href="#main">Skip to content</a>\n' +
