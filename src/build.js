@@ -346,7 +346,7 @@ function parts() {
     '<li><a href="/about"><span class="pl-title">How I work</span></a><p>My approach in seven stages, the five things I am used for, and the tools and domains I know.</p></li>' +
     '<li><a href="/experience"><span class="pl-title">Experience</span></a><p>Product Manager, Project Manager and earlier roles.</p></li>' +
     '<li><a href="/writing"><span class="pl-title">Writing</span></a><p>Recent LinkedIn posts.</p></li>' +
-    '<li><a href="/fintech-product-management"><span class="pl-title">Fintech product management</span></a><p>Banking, payments, lending and compliance projects, with case studies.</p></li>' +
+    '<li><a href="/fintech-product-management"><span class="pl-title">Fintech</span></a><p>Banking, payments, lending and compliance projects, with case studies.</p></li>' +
     '<li><a href="/contact"><span class="pl-title">Contact</span></a><p>Email, LinkedIn and a message form.</p></li></ul></section>\n';
   // Name first so searches for the name match; keeps the role and country words people search for.
   const title = clip(NAME + ' | Product & Project Manager, Bangladesh', 60);
