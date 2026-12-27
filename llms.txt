@@ -1,0 +1,21 @@
+# Md Hasibul Hossain
+
+> Product Manager and Project Manager based in Dhaka, Bangladesh. Works on fintech, banking, healthtech and AI-enabled products. Also known as Hasibul Hossain and by the handle hasibcuetmie. This is his portfolio site with 11 case studies.
+
+## About
+- Current role: Product Manager at Celloscope (since November 2026).
+- Previous roles: Project Manager at Brain Station 23 (April 2024 to October 2026), Product Manager at TS4U (January 2023 to April 2024).
+- Location: Dhaka, Bangladesh.
+
+## Pages
+- [Home](https://hasibcuetmie.github.io/): overview and selected work
+- [Work](https://hasibcuetmie.github.io/work): all 11 case studies
+- [How I work](https://hasibcuetmie.github.io/about): approach, strengths, domains and tools
+- [Experience](https://hasibcuetmie.github.io/experience): roles, responsibilities and organisations worked with
+- [Writing](https://hasibcuetmie.github.io/writing): LinkedIn posts on product and project management
+- [Contact](https://hasibcuetmie.github.io/contact): email, LinkedIn and a message form
+
+## Elsewhere
+- LinkedIn: https://www.linkedin.com/in/hasibcuetmie/
+- GitHub: https://github.com/hasibcuetmie
+- Resume (PDF): https://drive.google.com/uc?export=download&id=1kD3D9PBvH8PyprbHZMVgRpLBuR04xfip
