@@ -344,3 +344,11 @@ html.cmdk-lock{overflow:hidden}
 .site-header{--bg:var(--sbg);--ink:var(--sink);--mut:var(--smut);--line:var(--sline);--acc:var(--sacc);--oa:var(--soa);color:var(--ink)}
 .case>.container:first-child{--bg:var(--sbg);--ink:var(--sink);--mut:var(--smut);--line:var(--sline);--acc:var(--sacc);background:var(--bg);color:var(--ink);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.js .stage:focus-within,.js .tl-item:focus-within,.js .overview-item:focus-within,.js .post:focus-within,.js .plain-list--links>li:focus-within,.js .page-head+.block>.plain-list>li:focus-within,.js .case-section h2:focus-within{animation:none}}}
+/* Calmer type scale (27 Dec 2026): large display text reduced so intro and facts fit the first screen */
+.home-title{font-size:clamp(2.2rem,4.6vw,4.6rem);line-height:1;letter-spacing:-.045em;max-width:22ch}
+.page-title{font-size:clamp(2.6rem,8vw,6.5rem)}
+.plain-list--links .pl-title{font-size:clamp(2rem,5.5vw,4.5rem)}
+.footer-tagline{font-size:clamp(1.8rem,4vw,3.4rem)}
+[aria-labelledby="featured-title"] .pl-title{font-size:clamp(1.6rem,1rem + 2vw,2.9rem)}
+.tl-role{font-size:clamp(1.8rem,1rem + 3vw,3.2rem)}
+.case-title{font-size:clamp(2rem,1rem + 3.6vw,4rem)}
