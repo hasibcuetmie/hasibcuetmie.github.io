@@ -337,6 +337,8 @@ html.cmdk-lock{overflow:hidden}
 .client img{display:block;height:24px;width:auto;max-width:100%;filter:var(--lf);opacity:.72}
 .client img[src*="brain"]{height:18px}
 .client img[src*="monifly"]{height:20px}
+
+.client--icon{gap:.5em}.client--icon img{height:26px;width:26px;max-width:none;border-radius:50%;filter:none;opacity:.9;flex:none}.client--icon:hover img{opacity:1}
 .client:hover{color:var(--ink)}
 .client:hover img{opacity:1}
 .site-header{--bg:var(--sbg);--ink:var(--sink);--mut:var(--smut);--line:var(--sline);--acc:var(--sacc);--oa:var(--soa);color:var(--ink)}
