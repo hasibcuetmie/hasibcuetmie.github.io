@@ -41,5 +41,17 @@
   "w": 294,
   "h": 294,
   "icon": true
+ },
+ "Gigly Tech": {
+  "file": "gigly-tech.png",
+  "w": 195,
+  "h": 195,
+  "icon": true
+ },
+ "TS4U": {
+  "file": "ts4u.jpg",
+  "w": 100,
+  "h": 100,
+  "icon": true
  }
 }
