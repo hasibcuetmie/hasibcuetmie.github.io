@@ -1,0 +1,218 @@
+{
+  "overview": [
+    {
+      "title": "Product management",
+      "statement": "I take products from discovery and requirements to release, and I write down the assumption and the signal that would prove it wrong.",
+      "evidence": [
+        "Drafted the product vision and set the telemedicine and appointment roadmaps for a connected health platform",
+        "At a SaaS and EdTech product, found that stuck users left without filing tickets, so the team tracked drop-off instead of ticket volume",
+        "Wrote requirement specifications for later change requests and reviewed those written by business analysts"
+      ]
+    },
+    {
+      "title": "Technical delivery",
+      "statement": "I run delivery with explicit gates, owned dependencies and a single shared record, so a release is a planned event and not a surprise.",
+      "evidence": [
+        "Ran a fixed release routine on a retail and corporate banking platform: release meeting, dependency tracker, separate QA, UAT and pre-production environments, post-deployment sanity report",
+        "Authored a delivery framework with a Definition of Ready and separate QA, UAT, Ready for Live and Production Deployed gates",
+        "Tracked corporate go-live readiness on a checklist covering backup, rollback point, security clearance and change approval"
+      ]
+    },
+    {
+      "title": "Fintech domain expertise",
+      "statement": "I have delivered banking, lending, remittance, wallet and payout products, including their KYC/AML and integration requirements.",
+      "evidence": [
+        "Retail and corporate banking platform with loan management and 325,000+ active users",
+        "Cross-border remittance and multi-currency wallet products with KYC/AML, pay-in and payout integrations",
+        "Payout hub built on prefund-only, ledger-first decisions, with partner decisions tracked as numbered open decisions"
+      ]
+    },
+    {
+      "title": "Business and technical alignment",
+      "statement": "I turn business goals into specifications that engineers and solution architects can build against and clients can accept.",
+      "evidence": [
+        "One specification per feature with functional and non-functional requirements, API dependencies, acceptance criteria and a change-management clause, reviewed by the solution architect before approval",
+        "Scoped a credit-based MVP to settle manually first, so users could validate the product before settlement was automated",
+        "Every backlog item on the payout hub traces to a numbered requirement"
+      ]
+    },
+    {
+      "title": "Cross-functional execution",
+      "statement": "I coordinate product, engineering, QA, DevOps, design and client teams around one plan with named owners.",
+      "evidence": [
+        "Coordinated QA, DevOps, backend and frontend teams on remittance and wallet releases",
+        "Set up three product teams on one shared operating model with a RACI for backlog, acceptance, QA, UAT and release",
+        "Ran structured hand-overs with a control sheet, question bank, risk register and access inventory when joining programmes already in delivery"
+      ]
+    }
+  ],
+  "approach": [
+    {
+      "stage": "Understand the business problem",
+      "how": "I start from the real problem, including the quiet ones, and ask what the business is trying to change before I talk about features.",
+      "example": "At a SaaS and EdTech product, users who got stuck early left without filing a support ticket. The ticket queue looked calm, so we treated the silence as the problem.",
+      "tags": ["Problem framing", "SaaS", "EdTech"]
+    },
+    {
+      "stage": "Discover user needs and requirements",
+      "how": "I write requirements one feature at a time, with acceptance criteria, so that nobody has to guess what done means.",
+      "example": "On a ride-share driver platform I wrote a specification package for each phase 2 feature (loans, eKYC, subscriptions), each with functional and non-functional requirements, API dependencies and acceptance criteria.",
+      "tags": ["Requirements", "Acceptance criteria", "SRS"]
+    },
+    {
+      "stage": "Evaluate technical feasibility and dependencies",
+      "how": "I work with solution architects early and treat any dependency without an owner and a date as not yet controlled.",
+      "example": "On the ride-share platform I handled data acquisition as its own feasibility workstream. On a credit platform, where an external bank API was not available, I designed a file-based disbursement workflow (download, upload, filter) so the loan product could still launch.",
+      "tags": ["Feasibility", "Dependencies", "APIs"]
+    },
+    {
+      "stage": "Define scope and priorities",
+      "how": "I choose what to leave out: guard what must be right on day one and postpone the rest, and make growth in scope visible.",
+      "example": "A credit-based fintech MVP postponed automated settlement and settled manually, so users could validate the product first. On the credit platform I kept an explicit extra-effort list instead of absorbing scope growth silently.",
+      "tags": ["MVP", "Scope", "Change control"]
+    },
+    {
+      "stage": "Collaborate with engineering and design",
+      "how": "I work with engineers and designers on wireframes, flows and specifications, and I record decisions so they hold after the meeting.",
+      "example": "On the payout hub the key decisions were prefund-only and ledger-first, with AI limited to advisory roles. I reviewed the requirements module by module, and every backlog item traces to a numbered requirement.",
+      "tags": ["Engineering", "Design", "Payments"]
+    },
+    {
+      "stage": "Execute, validate and deliver",
+      "how": "I run delivery on a Definition of Ready and keep QA, UAT and release as separate gates, so passing one is never mistaken for passing the next.",
+      "example": "On a retail and corporate banking platform the release routine was fixed: a release meeting before every release, separate QA, UAT and pre-production environments, client sign-off on delivered items and a post-deployment sanity report.",
+      "tags": ["Delivery", "QA", "UAT", "Release"]
+    },
+    {
+      "stage": "Evaluate outcomes and iterate",
+      "how": "I rely on measures I can trust, such as drop-off, review the sprint with the team, and carry what we learned into the next sprint.",
+      "example": "At the SaaS and EdTech product the team tracked drop-off instead of ticket volume and added instant in-product help.",
+      "tags": ["Metrics", "Drop-off", "Retrospective"]
+    }
+  ],
+  "expertise": [
+    {
+      "group": "Product Strategy and Discovery",
+      "summary": "Defining what to build and why, from the problem and the user up to a roadmap.",
+      "items": [
+        "Product vision",
+        "Product roadmapping",
+        "MVP scoping",
+        "Prioritization (MoSCoW, RICE)",
+        "Product market fit",
+        "Competitor and gap analysis",
+        "Discovery conversations"
+      ],
+      "evidence": [
+        "Drafted a product vision and the telemedicine and appointment roadmaps for a health platform",
+        "Used a competitor gap analysis and churn data from similar platforms to decide on a real-time chat feature"
+      ]
+    },
+    {
+      "group": "Product Delivery and Execution",
+      "summary": "Running sprints, releases and reporting with clear gates and named owners.",
+      "items": [
+        "Scrum and Agile delivery",
+        "Definition of Ready",
+        "Estimation and capacity planning",
+        "QA, UAT and release gates",
+        "RACI",
+        "Risk and dependency management",
+        "Earned value (CPI) tracking",
+        "Stakeholder reporting"
+      ],
+      "evidence": [
+        "Authored a delivery framework for three product teams",
+        "Built a sprint capacity and cost-performance workbook that compares hours earned with hours spent"
+      ]
+    },
+    {
+      "group": "Business Analysis",
+      "summary": "Turning business needs into clear, testable requirements and keeping them under change control.",
+      "items": [
+        "PRD and SRS writing",
+        "Functional and non-functional requirements",
+        "Acceptance criteria",
+        "UAT checklists and sign-off",
+        "Change requests",
+        "User stories and backlogs",
+        "Scope-to-contract traceability"
+      ],
+      "evidence": [
+        "Wrote requirement specifications for savings and investment, loans, eKYC and subscription features",
+        "Reviewed specifications written by business analysts"
+      ]
+    },
+    {
+      "group": "Fintech and Financial Systems",
+      "summary": "Delivering banking, lending, remittance, wallet and payout products with compliance built in.",
+      "items": [
+        "Retail and corporate banking",
+        "Digital lending",
+        "Remittance and multi-currency wallets",
+        "KYC/AML",
+        "Payments and payouts",
+        "Ledger-first design",
+        "Transaction monitoring requirements",
+        "Core banking and payment gateway integration"
+      ],
+      "evidence": [
+        "Delivered a retail and corporate banking platform with loan management and 325,000+ active users",
+        "Defined an AML/CFT feature catalogue with a permissions list and a customer risk-grading matrix"
+      ]
+    },
+    {
+      "group": "APIs and Integrations",
+      "summary": "Specifying and managing integrations with partners, banks and third-party services.",
+      "items": [
+        "API design and integration",
+        "API specifications",
+        "Postman",
+        "Swagger",
+        "Partner-integration QA",
+        "Payout and pay-in integrations",
+        "System architecture thinking"
+      ],
+      "evidence": [
+        "Set up a partner-integration QA pattern: a test-case workbook per payout mode and a status-mapping reference that sends ambiguous responses to a named manual-review state",
+        "Worked with solution architects on core banking, payment gateway and third-party API integration"
+      ]
+    },
+    {
+      "group": "Data and Product Analytics",
+      "summary": "Using metrics I can trust to find where users get stuck and whether delivery is on track.",
+      "items": [
+        "KPI monitoring",
+        "User funnel analysis",
+        "Drop-off tracking",
+        "Power BI",
+        "GA4",
+        "SQL",
+        "Grafana",
+        "Earned value (CPI) tracking"
+      ],
+      "evidence": [
+        "Tracked drop-off instead of ticket volume to find users who left without a word",
+        "Compared hours earned with hours spent at sprint end across three teams"
+      ]
+    },
+    {
+      "group": "AI-assisted Product Development",
+      "summary": "Using AI in everyday product and project work, with every output checked against its source.",
+      "items": [
+        "MCP server development",
+        "Structured context system",
+        "Documented procedures with review gates",
+        "Line-by-line requirement review",
+        "Scope-to-contract traceability",
+        "Board-to-baseline reconciliation",
+        "Document and workbook generation",
+        "Verifying every output against source"
+      ],
+      "evidence": [
+        "Built an MCP server that links AI assistants to my team's self-hosted project management tool",
+        "Caught incorrect figures from AI in review, so every output is checked against its source"
+      ]
+    }
+  ]
+}

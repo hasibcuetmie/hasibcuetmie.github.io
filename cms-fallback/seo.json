@@ -1,0 +1,205 @@
+{
+  "home": {
+    "title": "Product & Project Manager in Dhaka | Md Hasibul Hossain",
+    "description": "Product Manager and Project Manager in Dhaka, Bangladesh: retail and corporate banking, fintech, healthtech and AI-enabled products. 11 case studies.",
+    "h1": "Product Manager and Project Manager for fintech, healthtech and <em class=\"accent\">AI-enabled products</em>",
+    "eyebrow": "Product Manager · Project Manager · Dhaka, Bangladesh",
+    "lead": "I am a product manager working on a connected health platform for doctors and patients in Dhaka. Before that I spent about two and a half years as a project manager delivering retail and corporate banking, digital lending, remittance and AI automation software, including a banking platform with 325,000+ active users.",
+    "ogAlt": "Md Hasibul Hossain, Product Manager and Project Manager in Dhaka, Bangladesh, working in fintech, healthtech and AI",
+    "keywords": [
+      "product manager Dhaka",
+      "product manager fintech Bangladesh",
+      "product manager healthtech Bangladesh",
+      "project manager banking Bangladesh",
+      "fintech project manager Dhaka",
+      "AI-enabled product manager",
+      "retail banking project manager",
+      "corporate banking project manager",
+      "internet banking project manager",
+      "digital lending project manager",
+      "KYC AML fintech delivery",
+      "product manager portfolio",
+      "project manager portfolio",
+      "Md Hasibul Hossain"
+    ]
+  },
+  "projects": {
+    "digital-banking-platform": {
+      "title": "Retail & Corporate Digital Banking case study | Hasibul",
+      "description": "Project Manager case study: one digital banking platform with retail and corporate channels and loans, used by 325,000+ active users in Bangladesh.",
+      "h1": "Digital Banking Platform: retail and corporate internet banking replaced in phases",
+      "metric": "325,000+",
+      "metricLabel": "active users on the platform",
+      "keywords": [
+        "retail banking project manager",
+        "corporate banking project manager",
+        "digital banking project manager",
+        "internet banking project Bangladesh",
+        "digital lending platform",
+        "loan management banking platform",
+        "project manager banking Bangladesh"
+      ],
+      "ogAlt": "Digital Banking Platform case study: retail and corporate banking, 325,000+ active users"
+    },
+    "credit-based-e-commerce-microfinance-platform": {
+      "title": "Credit E-Commerce & Microfinance case study | Hasibul",
+      "description": "Project Manager case study: loans, instalment (BNPL) purchases and savings added to a retail app on an open-source loan core. BNPL reached production in Aug 2025.",
+      "h1": "Credit-based e-commerce and microfinance: loans, instalments and savings in one app",
+      "metric": "Aug 2025",
+      "metricLabel": "Instalment (BNPL) module reached production",
+      "keywords": [
+        "BNPL project manager",
+        "microfinance platform project manager",
+        "open-source lending core",
+        "buy now pay later Bangladesh",
+        "credit scoring fintech delivery",
+        "fintech project manager Dhaka"
+      ],
+      "ogAlt": "Credit-based e-commerce and microfinance platform case study: BNPL module in production in Aug 2025"
+    },
+    "ride-share-driver-analytics-finance-platform": {
+      "title": "Ride-Share Driver Analytics case study | Hasibul Hossain",
+      "description": "Project Manager case study: driver analytics app with AI suggestions for ride-share drivers, phase 1 shipped and phase 2 loan, eKYC and subscription specs.",
+      "h1": "Ride-share driver analytics and finance: phase 1 shipped, phase 2 specified",
+      "metric": "Phase 1 shipped",
+      "metricLabel": "driver dashboard and performance analytics",
+      "keywords": [
+        "ride share driver analytics app",
+        "driver finance platform",
+        "AI recommendation engine product",
+        "eKYC loan module SRS",
+        "fintech project manager",
+        "project manager analytics platform"
+      ],
+      "ogAlt": "Ride-share driver analytics and finance platform case study: phase 1 shipped, phase 2 specified"
+    },
+    "health-ecosystem-platform": {
+      "title": "Health Ecosystem Platform case study | Md Hasibul Hossain",
+      "description": "Product Manager case study: connected health platform for e-prescription, telemedicine, appointments and patient records. Roadmaps since Nov 2026.",
+      "h1": "Health ecosystem platform: product vision and roadmaps for doctors and patients",
+      "metric": "Nov 2026",
+      "metricLabel": "Joined as Product Manager, current role",
+      "keywords": [
+        "product manager healthtech Bangladesh",
+        "telemedicine product manager",
+        "e-prescription platform",
+        "patient health record product",
+        "healthtech product roadmap",
+        "product manager Dhaka"
+      ],
+      "ogAlt": "Health ecosystem platform case study: product vision and roadmaps for telemedicine and appointments"
+    },
+    "cross-border-remittance-multi-currency-wallets": {
+      "title": "Remittance & Multi-Currency Wallets case study | Hasibul",
+      "description": "Project Manager case study: cross-border remittance and multi-currency wallets with KYC/AML, pay-in and payout integrations, reaching 100+ countries.",
+      "h1": "Cross-border remittance and multi-currency wallets for people living between two countries",
+      "metric": "100+ countries",
+      "metricLabel": "reached by bank, cash pickup, mobile wallet",
+      "keywords": [
+        "remittance project manager",
+        "multi-currency wallet product",
+        "cross-border payments project manager",
+        "KYC AML integration delivery",
+        "fintech project manager Bangladesh",
+        "wallet and payout integrations"
+      ],
+      "ogAlt": "Cross-border remittance and multi-currency wallets case study: 100+ countries"
+    },
+    "cross-border-payout-hub": {
+      "title": "Cross-Border Payout Hub case study | Md Hasibul Hossain",
+      "description": "Project Manager case study: one-integration payout hub to bank accounts, mobile wallets and cash pickup. Scope baseline frozen, now in design and build.",
+      "h1": "Cross-border payout hub: one integration for payouts to banks, wallets and cash pickup",
+      "metric": "Scope frozen",
+      "metricLabel": "baseline approved, now in design and build",
+      "keywords": [
+        "cross-border payout platform",
+        "payout hub project manager",
+        "fintech payments project manager",
+        "ledger-first payments design",
+        "stablecoin payout rails",
+        "project manager fintech Dhaka"
+      ],
+      "ogAlt": "Cross-border payout hub case study: scope baseline frozen, project in design and build"
+    },
+    "bank-internal-audit-compliance-platform": {
+      "title": "Bank Internal Audit Platform case study | Hasibul Hossain",
+      "description": "Project Manager case study: internal audit and compliance platform for a private bank, aligned to Bangladesh Bank, with 120+ audits across 100+ branches.",
+      "h1": "Bank internal audit and compliance platform with risk scoring per branch",
+      "metric": "120+ audits",
+      "metricLabel": "yearly plan across 100+ branches",
+      "keywords": [
+        "bank internal audit software",
+        "audit management system Bangladesh",
+        "Bangladesh Bank compliance platform",
+        "banking project manager",
+        "risk-based audit platform",
+        "project manager banking Bangladesh"
+      ],
+      "ogAlt": "Bank internal audit and compliance platform case study: 120+ audits across 100+ branches"
+    },
+    "ai-recruitment-automation": {
+      "title": "AI Recruitment Automation case study | Md Hasibul Hossain",
+      "description": "Project Manager case study: AI recruitment automation that syncs and scores applicants. Hiring decisions 30% faster, HR workload down 40-50%.",
+      "h1": "AI recruitment automation: candidates synced and scored against the job description",
+      "metric": "30% faster",
+      "metricLabel": "hiring decisions after automation",
+      "keywords": [
+        "AI recruitment automation",
+        "AI recruitment workflow",
+        "HR automation project manager",
+        "AI-enabled product manager",
+        "recruitment workflow automation",
+        "project manager AI automation"
+      ],
+      "ogAlt": "AI recruitment automation case study: hiring decisions 30% faster"
+    },
+    "aml-cft-transaction-monitoring-product-definition": {
+      "title": "AML/CFT Monitoring Product Definition | Hasibul Hossain",
+      "description": "Product definition case study: an internal AML/CFT transaction monitoring product idea, with a feature catalogue, permissions list and risk-grading matrix.",
+      "h1": "AML/CFT transaction monitoring: feature catalogue, permissions and risk grading",
+      "metric": "Product idea",
+      "metricLabel": "feature catalogue, permissions, risk grading",
+      "keywords": [
+        "AML CFT transaction monitoring product",
+        "AML product definition",
+        "transaction monitoring features",
+        "customer risk grading matrix",
+        "sanction and PEP screening",
+        "banking product manager Bangladesh"
+      ],
+      "ogAlt": "AML/CFT transaction monitoring product definition, an internal product idea"
+    },
+    "saastho-doctor-appointment-platform": {
+      "title": "Saastho Doctor Appointment Platform case study | Hasibul",
+      "description": "Founder case study: Saastho, a doctor appointment platform covering booking, the patient journey and pharma marketing automation, built in 2019 to 2020.",
+      "h1": "Saastho: a doctor appointment platform founded to fix the wait for a serial",
+      "metric": "2019–2020",
+      "metricLabel": "founded the company, led the product",
+      "keywords": [
+        "doctor appointment platform Bangladesh",
+        "healthtech startup founder",
+        "appointment booking product",
+        "patient journey product",
+        "healthtech product manager Dhaka",
+        "Saastho"
+      ],
+      "ogAlt": "Saastho doctor appointment platform case study, founded 2019 to 2020"
+    },
+    "project-management-saas-platform": {
+      "title": "Project Management SaaS case study | Md Hasibul Hossain",
+      "description": "Product Manager case study: internal project management SaaS with automated testing, role-based access and user-story execution for dev teams.",
+      "h1": "Project management SaaS: workflows, automated testing and roles for dev teams",
+      "metric": "2023–2024",
+      "metricLabel": "Product Manager on a SaaS platform",
+      "keywords": [
+        "project management SaaS product manager",
+        "SaaS product manager portfolio",
+        "user story execution tool",
+        "sprint delivery tracking",
+        "role-based access SaaS",
+        "product manager Dhaka"
+      ],
+      "ogAlt": "Project management SaaS platform case study: workflows, testing and roles"
+    }
+  }
+}
