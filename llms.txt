@@ -11,7 +11,8 @@
 - [Home](https://hasibcuetmie.github.io/): overview and selected work
 - [Work](https://hasibcuetmie.github.io/work): all 11 case studies
 - [How I work](https://hasibcuetmie.github.io/about): approach, strengths, domains and tools
-- [Experience](https://hasibcuetmie.github.io/experience): roles, responsibilities, organisations worked with and certifications
+- [Experience](https://hasibcuetmie.github.io/experience): roles, responsibilities and organisations worked with
+- [Certifications](https://hasibcuetmie.github.io/certifications): certifications and trainings, with verification links
 - [Writing](https://hasibcuetmie.github.io/writing): LinkedIn posts on product and project management
 - [Fintech product management](https://hasibcuetmie.github.io/fintech-product-management): banking, payments, lending and compliance projects
 - [Contact](https://hasibcuetmie.github.io/contact): email, LinkedIn and a message form
@@ -24,7 +25,7 @@
 - Macquarie University via Coursera: Excel Skills for Business: Essentials (2020)
 - ISCEA: Certified Supply Chain Analyst (issued 2021, expired Sep 2024)
 - BYLCx: Entrepreneurship: Managing Financial Uncertainties (2019); The Art of Public Speaking (2019)
-- Verification links for six of these are on https://hasibcuetmie.github.io/experience#certifications
+- Verification links for six of these are on https://hasibcuetmie.github.io/certifications
 ## Elsewhere
 - LinkedIn: https://www.linkedin.com/in/hasibcuetmie/
 - GitHub: https://github.com/hasibcuetmie

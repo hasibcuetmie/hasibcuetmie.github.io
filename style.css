@@ -109,7 +109,7 @@ background:var(--bg);color:var(--ink);
 .links a:hover{padding-left:.75rem;color:var(--acc)}
 .links li{display:flex;align-items:center;min-height:64px;color:var(--mut)}
 .links li a{flex:1;color:var(--ink)}
-.intro{position:relative;z-index:1;overflow:clip;display:flex;flex-direction:column;width:100%;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh));padding:clamp(4.5rem,11vh,7rem) var(--pad) clamp(2rem,5vh,3.5rem);justify-content:flex-end}
+.intro{position:relative;z-index:1;overflow:clip;display:flex;flex-direction:column;width:100%;min-height:min(calc(100vh - var(--hh)),46rem);min-height:min(calc(100svh - var(--hh)),46rem);padding:clamp(4.5rem,11vh,7rem) var(--pad) clamp(2rem,5vh,3.5rem);justify-content:flex-end}
 .intro::before{content:"11";position:absolute;right:-1vw;top:-3vw;font-size:clamp(14rem,44vw,46rem);font-weight:900;line-height:.8;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:2px var(--line);pointer-events:none;transform-origin:100% 0}
 .intro::after{content:"Md Hasibul Hossain \00b7  Dhaka";order:-2;position:absolute;left:var(--pad);top:clamp(1.5rem,5vh,3rem);padding-left:1.4rem;font-weight:700;letter-spacing:.02em;background:radial-gradient(circle at .42rem 50%,var(--acc) .32rem,transparent .34rem) no-repeat}
 .intro>*{position:relative;z-index:1}
@@ -138,7 +138,7 @@ background:var(--bg);color:var(--ink);
 [aria-labelledby="featured-title"] .pl-title{font-size:clamp(1.7rem,1.2rem + 2.4vw,3.4rem)}
 [aria-labelledby="featured-title"] li>p{margin-top:.75rem;max-width:36rem}
 @media (min-width:52rem){.intro::before{right:1vw}}
-@media (min-width:60rem) and (min-height:32rem) and (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){[aria-labelledby="featured-title"]{view-timeline:--hs block;height:380vh;padding:0;content-visibility:visible;padding-block:0}
+@media (min-width:60rem) and (min-height:32rem) and (min-aspect-ratio:5/4) and (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){[aria-labelledby="featured-title"]{view-timeline:--hs block;height:380vh;padding:0;content-visibility:visible;padding-block:0}
 [aria-labelledby="featured-title"]>h2{position:sticky;top:calc(var(--hh) + 1.25rem);height:0;margin:0;padding-inline:var(--pad);z-index:3}
 [aria-labelledby="featured-title"]>.plain-list{position:sticky;top:0;height:100vh;width:100vw;margin-left:calc(50% - 50vw);display:flex;align-items:center;gap:4vw;padding:5rem 8vw 6rem;overflow:clip}
 [aria-labelledby="featured-title"] li{flex:none;width:60vw;height:min(62vh,34rem);padding:2.25rem 2.5rem;animation:pan linear both;animation-timeline:--hs;animation-range:cover 20.8% cover 79.2%}
@@ -171,8 +171,9 @@ background:var(--bg);color:var(--ink);
 .page-head::before{content:"01";position:absolute;right:var(--pad);top:50%;margin-top:-.45em;font-size:clamp(9rem,30vw,28rem);font-weight:900;line-height:.8;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:2px var(--line);pointer-events:none}
 [data-page="about"] .page-head::before{content:"02"}
 [data-page="experience"] .page-head::before{content:"03"}
-[data-page="writing"] .page-head::before{content:"04"}
-[data-page="contact"] .page-head::before{content:"05"}
+[data-page="certifications"] .page-head::before{content:"04"}
+[data-page="writing"] .page-head::before{content:"05"}
+[data-page="contact"] .page-head::before{content:"06"}
 .page-head>*{position:relative}
 .page-title{font-size:clamp(3.2rem,13vw,11.5rem);font-weight:850;line-height:.86;letter-spacing:-.07em}
 .page-head .lead{margin-top:2rem;color:var(--mut)}
@@ -401,3 +402,11 @@ p,li{text-wrap:pretty}
 
 /* No sideways overflow: the Selected-work strip is 100vw wide and the scrollbar made the page 8-15px wider than the screen (desktop-site mode on phones) */
 html{overflow-x:clip}
+
+/* Phones in desktop-site mode are ~980 x 2160: do not size sections by screen height; render everything at once */
+.block,.site-footer,.worked-with{content-visibility:visible}
+
+/* Certifications has its own menu item (28 Dec 2026): keep six nav items on one line */
+.cert-teaser{max-width:44rem;color:var(--mut)}
+.cert-teaser a{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:52rem) and (max-width:72rem){.site-nav{gap:.25rem 1rem!important;font-size:.925rem!important}#cmdk-open{display:none}}
