@@ -157,6 +157,7 @@ const SECTION_LINKS = [['/work', 'Work'], ['/about', 'How I work'], ['/experienc
 function cmdkJson() {
   const items = [];
   SECTION_LINKS.forEach((s) => items.push({ label: s[1], href: s[0], group: 'Pages' }));
+  if (projects.some((p) => /bank|remittance|wallet|credit|microfinance|AML|CFT|payment|payout|lending|loan/i.test(p.title))) items.push({ label: 'Fintech product management', href: '/fintech-product-management', group: 'Pages' });
   projects.forEach((p) => items.push({ label: p.title, href: p.url, group: 'Projects' }));
   items.push({ label: 'LinkedIn', href: LINKEDIN, group: 'Links' });
   items.push({ label: 'GitHub', href: GITHUB, group: 'Links' });
@@ -439,7 +440,7 @@ function work(p, i) {
   const article = { '@context': 'https://schema.org', '@type': 'Article', mainEntityOfPage: p.abs, headline: clip(stripTags(p.h1), 110), description: p.desc, author: personRef, publisher: personRef, url: p.abs, image: OG_IMAGE, inLanguage: 'en', keywords: p.keywords.join(', ') };
   if (yr) article.datePublished = ISO_DT(yr[0] + '-01-01');
   article.dateModified = ISO_DT(TODAY);
-  return page({ title: stripTags(p.pageTitle).replace(/\|\s*Hasibul(\s+Hossain)?\s*$/, '| ' + NAME), description: p.desc, canonical: p.abs, ogType: 'article', ogAlt: stripTags((p.seo && p.seo.ogAlt) || p.title + ' case study by ' + NAME), jsonld: [crumbs, article] }, body, 'work', 'work');
+  return page({ title: (function () { let t = stripTags(p.pageTitle).replace(/\|\s*Hasibul(\s+Hossain)?\s*$/, '| ' + NAME); if (t.length > 60) t = t.replace(/ case study/i, ''); return t; })(), description: p.desc, canonical: p.abs, ogType: 'article', ogAlt: stripTags((p.seo && p.seo.ogAlt) || p.title + ' case study by ' + NAME), jsonld: [crumbs, article] }, body, 'work', 'work');
 }
 
 function notFound() {
