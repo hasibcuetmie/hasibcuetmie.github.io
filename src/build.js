@@ -34,6 +34,8 @@ const LOCATION = S.location || 'Dhaka, Bangladesh';
 const OG_IMAGE = SITE + '/og.png';
 // db mode: newest document updated_at, so unchanged content gives byte-identical pages; files mode: today (as before)
 const TODAY = src.lastmod || new Date().toISOString().slice(0, 10);
+// Structured data wants a full date-time with a timezone (Google flags a bare date). Dhaka is UTC+6.
+const ISO_DT = (d) => (/T/.test(String(d)) ? String(d) : String(d) + 'T00:00:00+06:00');
 const YEAR = new Date().getFullYear();
 
 // ---------- helpers ----------
@@ -354,7 +356,7 @@ function parts() {
   const desc = clip(stripTags(seoHome.description || 'Product Manager and Project Manager in Dhaka. Case studies in fintech, healthtech and AI-enabled products.'), 155);
   const person = { '@context': 'https://schema.org', '@type': 'Person', '@id': personId, name: NAME, alternateName: ['Hasibul Hossain', 'Hasib Hossain', 'hasibcuetmie'], jobTitle: 'Product Manager', worksFor: { '@type': 'Organization', name: 'Celloscope' }, description: desc, url: SITE + '/', sameAs: [LINKEDIN, GITHUB].filter(Boolean), address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' }, knowsAbout: skillsAll.slice(0, 30) };
   const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: NAME + ' | Portfolio', url: SITE + '/', inLanguage: 'en', publisher: { '@id': personId } };
-  const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': SITE + '/#profile', url: SITE + '/', name: title, description: desc, inLanguage: 'en', isPartOf: { '@id': SITE + '/#website' }, mainEntity: { '@id': personId }, dateModified: TODAY };
+  const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': SITE + '/#profile', url: SITE + '/', name: title, description: desc, inLanguage: 'en', isPartOf: { '@id': SITE + '/#website' }, mainEntity: { '@id': personId }, dateModified: ISO_DT(TODAY) };
   const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Selected work', itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: p.abs })) };
   const out = {};
   out['index'] = page({ title, description: desc, canonical: SITE + '/', ogType: 'website', ogAlt: stripTags(seoHome.ogAlt || NAME + ', Product Manager and Project Manager in Dhaka'), jsonld: [person, website, profile, itemList] }, homeBody, 'home', 'home');
@@ -435,8 +437,8 @@ function work(p, i) {
     { '@type': 'ListItem', position: 3, name: p.title, item: p.abs }] };
   const yr = String(p.year || '').match(/\b(19|20)\d\d\b/);
   const article = { '@context': 'https://schema.org', '@type': 'Article', mainEntityOfPage: p.abs, headline: clip(stripTags(p.h1), 110), description: p.desc, author: personRef, publisher: personRef, url: p.abs, image: OG_IMAGE, inLanguage: 'en', keywords: p.keywords.join(', ') };
-  if (yr) article.datePublished = yr[0] + '-01-01';
-  article.dateModified = TODAY;
+  if (yr) article.datePublished = ISO_DT(yr[0] + '-01-01');
+  article.dateModified = ISO_DT(TODAY);
   return page({ title: stripTags(p.pageTitle).replace(/\|\s*Hasibul(\s+Hossain)?\s*$/, '| ' + NAME), description: p.desc, canonical: p.abs, ogType: 'article', ogAlt: stripTags((p.seo && p.seo.ogAlt) || p.title + ' case study by ' + NAME), jsonld: [crumbs, article] }, body, 'work', 'work');
 }
 
