@@ -19,13 +19,12 @@
 ## Certifications
 - Pendo: Product-led Certification (2025)
 - LinkedIn Learning: Technical Product Management (2023); B2B Sales Foundations (2023)
-- Brain Station 23: QMS: Fixed Price Project (2025)
+- Brain Station 23: Requirement Analysis four-day training (2026); QMS: Fixed Price Project (2025); Cyber Security and Physical Protection (2026); Safeguarding at Workplace (2026)
 - University of Michigan via Coursera: Programming for Everybody (2020); Using Python to Access Web Data (2020)
 - Macquarie University via Coursera: Excel Skills for Business: Essentials (2020)
 - ISCEA: Certified Supply Chain Analyst (issued 2021, expired Sep 2024)
 - BYLCx: Entrepreneurship: Managing Financial Uncertainties (2019); The Art of Public Speaking (2019)
 - Verification links for six of these are on https://hasibcuetmie.github.io/experience#certifications
-
 ## Elsewhere
 - LinkedIn: https://www.linkedin.com/in/hasibcuetmie/
 - GitHub: https://github.com/hasibcuetmie
