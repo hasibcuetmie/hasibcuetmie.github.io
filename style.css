@@ -398,3 +398,6 @@ h2,.case-section h2{font-size:clamp(1.4rem,1.1rem + 1.1vw,2.1rem)}
 h1,h2,h3,.lead{text-wrap:balance}
 p,li{text-wrap:pretty}
 .plain-list>li:last-child{border-bottom:1px solid var(--line)}
+
+/* No sideways overflow: the Selected-work strip is 100vw wide and the scrollbar made the page 8-15px wider than the screen (desktop-site mode on phones) */
+html{overflow-x:clip}
