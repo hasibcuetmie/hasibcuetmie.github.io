@@ -382,3 +382,12 @@ h2,.case-section h2{font-size:clamp(1.4rem,1.1rem + 1.1vw,2.1rem)}
 .cert-verify{align-self:start;white-space:nowrap;font-weight:700;color:var(--acc);text-decoration:none;padding:.35rem .9rem;border:1px solid var(--acc);min-height:36px;display:inline-flex;align-items:center}
 .cert-verify:hover,.cert-verify:focus-visible{background:var(--acc);color:var(--bg)}
 @media (max-width:40rem){.cert{grid-template-columns:1fr}.cert-verify{justify-self:start}}
+
+/* Polish after UX review (28 Dec 2026) */
+@media (max-width:55.99rem){.plain-list--links>li>a,.plain-list--links>li>p{grid-column:1}}
+.cert-verify{min-height:44px}
+.cert-tag,.cert-skills span{font-size:.8125rem}
+.tl-role{font-size:clamp(1.4rem,1.1rem + 1.1vw,2.1rem)}
+.prose a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:40rem){.intro::before{opacity:.55}}
+.mobile-nav a[href^="mailto:"]{margin-top:.5rem;padding-top:.9rem;border-top:1px solid var(--line)}
