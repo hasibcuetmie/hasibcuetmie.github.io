@@ -359,7 +359,8 @@ function parts() {
     (c.url ? '<a class="cert-verify" href="' + esc(c.url) + '" target="_blank" rel="noopener" aria-label="Verify ' + esc(c.name) + ' (opens the issuer page)">Verify<span aria-hidden="true"> \u2197</span></a>' : '') + '</li>';
   const certGroups = ['Product', 'Requirements and delivery', 'Technical', 'Security and workplace', 'Business and leadership'].filter((g) => CERTS.some((c) => c.group === g));
   const certsHtml = '<section class="block container certs" id="certifications" aria-labelledby="certs-title"><h2 id="certs-title">Certifications</h2>' +
-    '<p class="section-sub">' + CERTS.length + ' certifications and trainings, grouped by what they support. ' + certVerifiable + ' have a public verification page on the issuer\u2019s site; the others show the credential ID where the issuer gave one.</p>' +
+    '<p class="section-sub">Product-led and technical product management courses taught me to start from the customer and talk with engineers on their terms. The requirements, estimation and Python courses sharpened how I write, size and check work; the rest widen how I see the business.</p>' +
+    '<p class="cert-note">Where the issuer publishes a public page, the Verify link opens it. Other entries show the credential ID where one was given.</p>' +
     '<div class="cert-groups">' + certGroups.map((g) => '<div class="cert-group"><h3 class="cert-group-title">' + esc(g) + '</h3><ul class="cert-list">' + CERTS.filter((c) => c.group === g).sort((a, b) => Date.parse('1 ' + b.issued) - Date.parse('1 ' + a.issued)).map(certItem).join('') + '</ul></div>').join('') + '</div></section>\n';
 
   // ----- organisations worked with (logo where an official one is available, otherwise the name as text) -----
