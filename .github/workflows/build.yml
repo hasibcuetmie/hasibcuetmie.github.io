@@ -60,7 +60,7 @@ jobs:
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # Stage only the generated files, never anything else.
-          git add -A -- index.html work.html about.html experience.html writing.html contact.html fintech-product-management.html 404.html 'work-*.html' sitemap.xml robots.txt
+          git add -A -- index.html work.html about.html experience.html writing.html contact.html fintech-product-management.html certifications.html 404.html 'work-*.html' sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo 'No changes. Nothing to commit.'
           else
