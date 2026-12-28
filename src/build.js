@@ -333,27 +333,33 @@ function parts() {
   const sub = (name, slugPath, title, description, bodyHtml, nav) => page({ title, description, canonical: SITE + '/' + slugPath, ogType: 'website', ogAlt: NAME + ', ' + name, jsonld: [crumb(name, SITE + '/' + slugPath), { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: SITE + '/' + slugPath, isPartOf: { '@id': SITE + '/#website' }, about: personRef, inLanguage: 'en' }] }, bodyHtml, slugPath, nav);
 
   // ----- certifications (facts from LinkedIn, issuer pages and the credential pages themselves; url only where the credential is publicly verifiable) -----
-  const CERTS = [
+  // hidden:true entries stay in the data so they can be restored with one edit.
+  const ALL_CERTS = [
     { group: 'Product', name: 'Product-led Certification', issuer: 'Pendo', issued: 'Aug 2025', url: 'https://www.credly.com/badges/d447ae26-8a6c-47be-99e9-2178cdb586d2', desc: 'Badge for knowing how to put the product at the centre of the customer experience and use it to solve challenges across the business.', skills: ['Product Management', 'Customer Satisfaction'] },
     { group: 'Product', name: 'Technical Product Management', issuer: 'LinkedIn Learning', issued: 'Aug 2023', url: 'https://www.linkedin.com/learning/certificates/3d8b77f68979afaee4cf8967b24647951400d85ea8d89b1ed03360b7549bde7d', desc: 'Course on the technical product manager role and the digital product life cycle.', skills: ['Technical Product Management'] },
-    { group: 'Delivery', name: 'QMS: Fixed Price Project', issuer: 'Brain Station 23', issued: 'Feb 2025', skills: ['Defining Product Requirements', 'Project Estimation'] },
+    { group: 'Requirements and delivery', name: 'From Concept to Clarity: 4 Days to Sharpen Your Requirement Analysis Skills', issuer: 'Brain Station 23', issued: 'Jan 2026', desc: 'Four-day training: SDLC foundations and requirement basics; elicitation, modelling and prioritisation; requirement specification, acceptance criteria and testability; traceability, change requests and continuous learning.', skills: ['Requirement Analysis', 'Acceptance Criteria', 'Traceability'] },
+    { group: 'Requirements and delivery', name: 'QMS: Fixed Price Project', issuer: 'Brain Station 23', issued: 'Feb 2025', skills: ['Defining Product Requirements', 'Project Estimation'] },
     { group: 'Technical', name: 'Programming for Everybody (Getting Started with Python)', issuer: 'University of Michigan, via Coursera', issued: 'May 2020', id: 'S2FEJRKDDLFK', url: 'https://www.coursera.org/account/accomplishments/verify/S2FEJRKDDLFK', skills: ['Python Programming', 'Computer Programming', 'Debugging'] },
     { group: 'Technical', name: 'Using Python to Access Web Data', issuer: 'University of Michigan, via Coursera', issued: 'Jun 2020', id: 'FGVKNHXGNHFT', url: 'https://www.coursera.org/account/accomplishments/verify/FGVKNHXGNHFT', skills: ['Web Services', 'RESTful API', 'JSON', 'XML', 'Web Scraping'] },
     { group: 'Technical', name: 'Excel Skills for Business: Essentials', issuer: 'Macquarie University, via Coursera', issued: 'May 2020', id: 'JFJ4VMWC9X55', url: 'https://www.coursera.org/account/accomplishments/verify/JFJ4VMWC9X55', desc: 'Beginner course on the Excel interface, formulas and functions, and formatting.', skills: ['Microsoft Excel', 'Excel Formulas', 'Business Analytics'] },
+    { group: 'Security and workplace', name: 'Cyber Security and Physical Protection', issuer: 'Brain Station 23', issued: 'Oct 2026' },
+    { group: 'Security and workplace', name: 'Safeguarding at Workplace', issuer: 'Brain Station 23', issued: 'Jul 2026' },
     { group: 'Business and leadership', name: 'B2B Sales Foundations', issuer: 'LinkedIn Learning', issued: 'Aug 2023', url: 'https://www.linkedin.com/learning/certificates/1b19d676fbb6fc1b6fdb63c7f384f4da8a1123913c39ecff0997a5465a8fc5e8', desc: 'Beginner course on the basics of business-to-business sales.', skills: ['Business-to-Business (B2B)', 'Inbound Marketing'] },
     { group: 'Business and leadership', name: 'Certified Supply Chain Analyst (CSCA)', issuer: 'ISCEA (International Supply Chain Education Alliance)', issued: 'Sep 2021', expired: 'Sep 2024', id: '2109172046', desc: 'Supply chain certification covering planning and strategy, procurement and logistics, and supply chain tools and techniques.' },
     { group: 'Business and leadership', name: 'Entrepreneurship: Managing Financial Uncertainties', issuer: 'BYLCx (online courses of the Bangladesh Youth Leadership Center)', issued: 'Jun 2019', id: '2f6fefdc551342b69189008c6be61f33' },
     { group: 'Business and leadership', name: 'The Art of Public Speaking', issuer: 'BYLCx (online courses of the Bangladesh Youth Leadership Center)', issued: 'Apr 2019', id: 'APS200342' },
+    { hidden: true, group: 'Security and workplace', name: 'Occupational Safety for Fire and Earthquake', issuer: 'Brain Station 23', issued: 'Apr 2026' },
   ];
+  const CERTS = ALL_CERTS.filter((c) => !c.hidden);
   const certVerifiable = CERTS.filter((c) => c.url).length;
   const certItem = (c) => '<li class="cert"><div class="cert-main"><p class="cert-name">' + esc(c.name) + '</p>' +
     '<p class="cert-meta">' + esc(c.issuer) + ' \u00b7 Issued ' + esc(c.issued) + (c.expired ? ' \u00b7 <span class="cert-tag">Expired ' + esc(c.expired) + '</span>' : '') + (c.id ? ' \u00b7 ID <span class="cert-id">' + esc(c.id) + '</span>' : '') + '</p>' +
     (c.desc ? '<p class="cert-desc">' + esc(c.desc) + '</p>' : '') +
     (c.skills && c.skills.length ? '<p class="cert-skills">' + c.skills.map((k) => '<span>' + esc(k) + '</span>').join('') + '</p>' : '') + '</div>' +
     (c.url ? '<a class="cert-verify" href="' + esc(c.url) + '" target="_blank" rel="noopener" aria-label="Verify ' + esc(c.name) + ' (opens the issuer page)">Verify<span aria-hidden="true"> \u2197</span></a>' : '') + '</li>';
-  const certGroups = ['Product', 'Delivery', 'Technical', 'Business and leadership'].filter((g) => CERTS.some((c) => c.group === g));
+  const certGroups = ['Product', 'Requirements and delivery', 'Technical', 'Security and workplace', 'Business and leadership'].filter((g) => CERTS.some((c) => c.group === g));
   const certsHtml = '<section class="block container certs" id="certifications" aria-labelledby="certs-title"><h2 id="certs-title">Certifications</h2>' +
-    '<p class="section-sub">' + CERTS.length + ' courses and credentials, grouped by what they support. ' + certVerifiable + ' have a public verification page on the issuer\u2019s site; the others show the credential ID where the issuer gave one.</p>' +
+    '<p class="section-sub">' + CERTS.length + ' certifications and trainings, grouped by what they support. ' + certVerifiable + ' have a public verification page on the issuer\u2019s site; the others show the credential ID where the issuer gave one.</p>' +
     '<div class="cert-groups">' + certGroups.map((g) => '<div class="cert-group"><h3 class="cert-group-title">' + esc(g) + '</h3><ul class="cert-list">' + CERTS.filter((c) => c.group === g).map(certItem).join('') + '</ul></div>').join('') + '</div></section>\n';
 
   // ----- organisations worked with (logo where an official one is available, otherwise the name as text) -----
