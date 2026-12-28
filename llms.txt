@@ -11,10 +11,20 @@
 - [Home](https://hasibcuetmie.github.io/): overview and selected work
 - [Work](https://hasibcuetmie.github.io/work): all 11 case studies
 - [How I work](https://hasibcuetmie.github.io/about): approach, strengths, domains and tools
-- [Experience](https://hasibcuetmie.github.io/experience): roles, responsibilities and organisations worked with
+- [Experience](https://hasibcuetmie.github.io/experience): roles, responsibilities, organisations worked with and certifications
 - [Writing](https://hasibcuetmie.github.io/writing): LinkedIn posts on product and project management
 - [Fintech product management](https://hasibcuetmie.github.io/fintech-product-management): banking, payments, lending and compliance projects
 - [Contact](https://hasibcuetmie.github.io/contact): email, LinkedIn and a message form
+
+## Certifications
+- Pendo: Product-led Certification (2025)
+- LinkedIn Learning: Technical Product Management (2023); B2B Sales Foundations (2023)
+- Brain Station 23: QMS: Fixed Price Project (2025)
+- University of Michigan via Coursera: Programming for Everybody (2020); Using Python to Access Web Data (2020)
+- Macquarie University via Coursera: Excel Skills for Business: Essentials (2020)
+- ISCEA: Certified Supply Chain Analyst (issued 2021, expired Sep 2024)
+- BYLCx: Entrepreneurship: Managing Financial Uncertainties (2019); The Art of Public Speaking (2019)
+- Verification links for six of these are on https://hasibcuetmie.github.io/experience#certifications
 
 ## Elsewhere
 - LinkedIn: https://www.linkedin.com/in/hasibcuetmie/

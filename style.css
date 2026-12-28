@@ -364,3 +364,21 @@ h2,.case-section h2{font-size:clamp(1.4rem,1.1rem + 1.1vw,2.1rem)}
 /* Avatar in the nav replaces the accent square */
 .brand::before{display:none}
 .brand-avatar{display:block;width:34px;height:34px;border-radius:50%;margin-right:.6rem;flex:none}
+
+/* Certifications (28 Dec 2026) */
+.certs .section-sub{max-width:44rem;margin-bottom:2rem}
+.cert-groups{display:grid;gap:2.5rem}
+.cert-group-title{text-transform:uppercase;font-weight:800;font-size:.8rem;letter-spacing:.12em;line-height:1.4;color:var(--mut);margin:0 0 .75rem}
+.cert-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cert{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1.5rem;align-items:start;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.cert-main p{margin:0}
+.cert-main p+p{margin-top:.3rem}
+.cert-name{font-size:clamp(1.05rem,1rem + .3vw,1.25rem);font-weight:750;letter-spacing:-.02em;line-height:1.25}
+.cert-meta,.cert-desc{color:var(--mut);font-size:.95rem;max-width:46rem}
+.cert-id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;overflow-wrap:anywhere}
+.cert-tag{display:inline-block;padding:.05rem .45rem;border:1px solid var(--line);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.cert-skills{display:flex;flex-wrap:wrap;gap:.35rem}
+.cert-skills span{padding:.15rem .6rem;border:1px solid var(--line);font-size:.82rem;color:var(--mut)}
+.cert-verify{align-self:start;white-space:nowrap;font-weight:700;color:var(--acc);text-decoration:none;padding:.35rem .9rem;border:1px solid var(--acc);min-height:36px;display:inline-flex;align-items:center}
+.cert-verify:hover,.cert-verify:focus-visible{background:var(--acc);color:var(--bg)}
+@media (max-width:40rem){.cert{grid-template-columns:1fr}.cert-verify{justify-self:start}}
