@@ -369,8 +369,8 @@ h2,.case-section h2{font-size:clamp(1.4rem,1.1rem + 1.1vw,2.1rem)}
 .certs .section-sub{max-width:44rem;margin-bottom:2rem}
 .cert-groups{display:grid;gap:2.5rem}
 .cert-group-title{text-transform:uppercase;font-weight:800;font-size:.8rem;letter-spacing:.12em;line-height:1.4;color:var(--mut);margin:0 0 .75rem}
-.cert-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.cert{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1.5rem;align-items:start;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.cert-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:56rem}
+.cert{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1.5rem;align-items:start;padding:1.1rem 0;border-bottom:1px solid var(--line)}
 .cert-main p{margin:0}
 .cert-main p+p{margin-top:.3rem}
 .cert-name{font-size:clamp(1.05rem,1rem + .3vw,1.25rem);font-weight:750;letter-spacing:-.02em;line-height:1.25}
