@@ -159,6 +159,7 @@ function cmdkJson() {
   SECTION_LINKS.forEach((s) => items.push({ label: s[1], href: s[0], group: 'Pages' }));
   if (projects.some((p) => /bank|remittance|wallet|credit|microfinance|AML|CFT|payment|payout|lending|loan/i.test(p.title))) items.push({ label: 'Fintech product management', href: '/fintech-product-management', group: 'Pages' });
   projects.forEach((p) => items.push({ label: p.title, href: p.url, group: 'Projects' }));
+  items.push({ label: 'Certifications', href: '/experience#certifications', group: 'Pages' });
   items.push({ label: 'LinkedIn', href: LINKEDIN, group: 'Links' });
   items.push({ label: 'GitHub', href: GITHUB, group: 'Links' });
   items.push({ label: 'Email ' + EMAIL, href: 'mailto:' + EMAIL, group: 'Links' });
@@ -331,6 +332,30 @@ function parts() {
   const crumb = (name, url) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name, item: url }] });
   const sub = (name, slugPath, title, description, bodyHtml, nav) => page({ title, description, canonical: SITE + '/' + slugPath, ogType: 'website', ogAlt: NAME + ', ' + name, jsonld: [crumb(name, SITE + '/' + slugPath), { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: SITE + '/' + slugPath, isPartOf: { '@id': SITE + '/#website' }, about: personRef, inLanguage: 'en' }] }, bodyHtml, slugPath, nav);
 
+  // ----- certifications (facts from LinkedIn, issuer pages and the credential pages themselves; url only where the credential is publicly verifiable) -----
+  const CERTS = [
+    { group: 'Product', name: 'Product-led Certification', issuer: 'Pendo', issued: 'Aug 2025', url: 'https://www.credly.com/badges/d447ae26-8a6c-47be-99e9-2178cdb586d2', desc: 'Badge for knowing how to put the product at the centre of the customer experience and use it to solve challenges across the business.', skills: ['Product Management', 'Customer Satisfaction'] },
+    { group: 'Product', name: 'Technical Product Management', issuer: 'LinkedIn Learning', issued: 'Aug 2023', url: 'https://www.linkedin.com/learning/certificates/3d8b77f68979afaee4cf8967b24647951400d85ea8d89b1ed03360b7549bde7d', desc: 'Course on the technical product manager role and the digital product life cycle.', skills: ['Technical Product Management'] },
+    { group: 'Delivery', name: 'QMS: Fixed Price Project', issuer: 'Brain Station 23', issued: 'Feb 2025', skills: ['Defining Product Requirements', 'Project Estimation'] },
+    { group: 'Technical', name: 'Programming for Everybody (Getting Started with Python)', issuer: 'University of Michigan, via Coursera', issued: 'May 2020', id: 'S2FEJRKDDLFK', url: 'https://www.coursera.org/account/accomplishments/verify/S2FEJRKDDLFK', skills: ['Python Programming', 'Computer Programming', 'Debugging'] },
+    { group: 'Technical', name: 'Using Python to Access Web Data', issuer: 'University of Michigan, via Coursera', issued: 'Jun 2020', id: 'FGVKNHXGNHFT', url: 'https://www.coursera.org/account/accomplishments/verify/FGVKNHXGNHFT', skills: ['Web Services', 'RESTful API', 'JSON', 'XML', 'Web Scraping'] },
+    { group: 'Technical', name: 'Excel Skills for Business: Essentials', issuer: 'Macquarie University, via Coursera', issued: 'May 2020', id: 'JFJ4VMWC9X55', url: 'https://www.coursera.org/account/accomplishments/verify/JFJ4VMWC9X55', desc: 'Beginner course on the Excel interface, formulas and functions, and formatting.', skills: ['Microsoft Excel', 'Excel Formulas', 'Business Analytics'] },
+    { group: 'Business and leadership', name: 'B2B Sales Foundations', issuer: 'LinkedIn Learning', issued: 'Aug 2023', url: 'https://www.linkedin.com/learning/certificates/1b19d676fbb6fc1b6fdb63c7f384f4da8a1123913c39ecff0997a5465a8fc5e8', desc: 'Beginner course on the basics of business-to-business sales.', skills: ['Business-to-Business (B2B)', 'Inbound Marketing'] },
+    { group: 'Business and leadership', name: 'Certified Supply Chain Analyst (CSCA)', issuer: 'ISCEA (International Supply Chain Education Alliance)', issued: 'Sep 2021', expired: 'Sep 2024', id: '2109172046', desc: 'Supply chain certification covering planning and strategy, procurement and logistics, and supply chain tools and techniques.' },
+    { group: 'Business and leadership', name: 'Entrepreneurship: Managing Financial Uncertainties', issuer: 'BYLCx (online courses of the Bangladesh Youth Leadership Center)', issued: 'Jun 2019', id: '2f6fefdc551342b69189008c6be61f33' },
+    { group: 'Business and leadership', name: 'The Art of Public Speaking', issuer: 'BYLCx (online courses of the Bangladesh Youth Leadership Center)', issued: 'Apr 2019', id: 'APS200342' },
+  ];
+  const certVerifiable = CERTS.filter((c) => c.url).length;
+  const certItem = (c) => '<li class="cert"><div class="cert-main"><p class="cert-name">' + esc(c.name) + '</p>' +
+    '<p class="cert-meta">' + esc(c.issuer) + ' \u00b7 Issued ' + esc(c.issued) + (c.expired ? ' \u00b7 <span class="cert-tag">Expired ' + esc(c.expired) + '</span>' : '') + (c.id ? ' \u00b7 ID <span class="cert-id">' + esc(c.id) + '</span>' : '') + '</p>' +
+    (c.desc ? '<p class="cert-desc">' + esc(c.desc) + '</p>' : '') +
+    (c.skills && c.skills.length ? '<p class="cert-skills">' + c.skills.map((k) => '<span>' + esc(k) + '</span>').join('') + '</p>' : '') + '</div>' +
+    (c.url ? '<a class="cert-verify" href="' + esc(c.url) + '" target="_blank" rel="noopener" aria-label="Verify ' + esc(c.name) + ' (opens the issuer page)">Verify<span aria-hidden="true"> \u2197</span></a>' : '') + '</li>';
+  const certGroups = ['Product', 'Delivery', 'Technical', 'Business and leadership'].filter((g) => CERTS.some((c) => c.group === g));
+  const certsHtml = '<section class="block container certs" id="certifications" aria-labelledby="certs-title"><h2 id="certs-title">Certifications</h2>' +
+    '<p class="section-sub">' + CERTS.length + ' courses and credentials, grouped by what they support. ' + certVerifiable + ' have a public verification page on the issuer\u2019s site; the others show the credential ID where the issuer gave one.</p>' +
+    '<div class="cert-groups">' + certGroups.map((g) => '<div class="cert-group"><h3 class="cert-group-title">' + esc(g) + '</h3><ul class="cert-list">' + CERTS.filter((c) => c.group === g).map(certItem).join('') + '</ul></div>').join('') + '</div></section>\n';
+
   // ----- organisations worked with (logo where an official one is available, otherwise the name as text) -----
   const CLIENT_NAMES = ['AB Bank', 'Apon Bazaar', 'RevoGlobal', 'Gigly Tech', 'Monifly', 'Zoober Pay', 'TalkRemit', 'Celloscope', 'Brain Station 23', 'TS4U'];
   let logoMap = {};
@@ -356,7 +381,7 @@ function parts() {
   // Name first so searches for the name match; keeps the role and country words people search for.
   const title = clip(NAME + ' | Product & Project Manager, Bangladesh', 60);
   const desc = clip(stripTags(seoHome.description || 'Product Manager and Project Manager in Dhaka. Case studies in fintech, healthtech and AI-enabled products.'), 155);
-  const person = { '@context': 'https://schema.org', '@type': 'Person', '@id': personId, name: NAME, alternateName: ['Hasibul Hossain', 'Hasib Hossain', 'hasibcuetmie'], jobTitle: 'Product Manager', worksFor: { '@type': 'Organization', name: 'Celloscope' }, description: desc, url: SITE + '/', sameAs: [LINKEDIN, GITHUB].filter(Boolean), address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' }, knowsAbout: skillsAll.slice(0, 30) };
+  const person = { '@context': 'https://schema.org', '@type': 'Person', '@id': personId, name: NAME, alternateName: ['Hasibul Hossain', 'Hasib Hossain', 'hasibcuetmie'], jobTitle: 'Product Manager', worksFor: { '@type': 'Organization', name: 'Celloscope' }, description: desc, url: SITE + '/', sameAs: [LINKEDIN, GITHUB].filter(Boolean), address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' }, knowsAbout: skillsAll.slice(0, 30), hasCredential: CERTS.filter((c) => c.url).map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.name, credentialCategory: 'certificate', url: c.url, recognizedBy: { '@type': 'Organization', name: c.issuer.split(',')[0] } })) };
   const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: NAME + ' | Portfolio', url: SITE + '/', inLanguage: 'en', publisher: { '@id': personId } };
   const profile = { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': SITE + '/#profile', url: SITE + '/', name: title, description: desc, inLanguage: 'en', isPartOf: { '@id': SITE + '/#website' }, mainEntity: { '@id': personId }, dateModified: ISO_DT(TODAY) };
   const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Selected work', itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: p.abs })) };
@@ -370,7 +395,7 @@ function parts() {
 
   // ----- /experience -----
   out['experience'] = sub('Experience', 'experience', 'Experience | ' + NAME, 'Product Manager, Project Manager and earlier roles, with responsibilities and key contributions.',
-    pageHead('Experience', sec('experience').subtitle) + '<section class="block container"><ol class="timeline">\n' + tl + '\n</ol></section>\n' + clientsHtml, 'experience');
+    pageHead('Experience', sec('experience').subtitle) + '<section class="block container"><ol class="timeline">\n' + tl + '\n</ol></section>\n' + certsHtml + clientsHtml, 'experience');
 
   // ----- /about (how I work + expertise) -----
   out['about'] = sub('About', 'about', 'How I work | ' + NAME, 'My product and delivery approach in seven stages, what I am used for, and the domains and tools I know.',
