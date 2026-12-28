@@ -391,3 +391,9 @@ h2,.case-section h2{font-size:clamp(1.4rem,1.1rem + 1.1vw,2.1rem)}
 .prose a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:40rem){.intro::before{opacity:.55}}
 .mobile-nav a[href^="mailto:"]{margin-top:.5rem;padding-top:.9rem;border-top:1px solid var(--line)}
+
+/* Polish round 2 (28 Dec 2026) */
+.breadcrumb ol{align-items:center}
+h1,h2,h3,.lead{text-wrap:balance}
+p,li{text-wrap:pretty}
+.plain-list>li:last-child{border-bottom:1px solid var(--line)}
