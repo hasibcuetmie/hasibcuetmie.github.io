@@ -130,7 +130,7 @@ const projects = (C('projects').projects || []).filter((p) => !p.hidden).map((p)
 });
 
 // ---------- chrome ----------
-const NAV = [['work', 'Work', '/work'], ['about', 'How I work', '/about'], ['experience', 'Experience', '/experience'], ['writing', 'Writing', '/writing'], ['contact', 'Contact', '/contact']];
+const NAV = [['work', 'Work', '/work'], ['about', 'How I work', '/about'], ['experience', 'Experience', '/experience'], ['certifications', 'Certifications', '/certifications'], ['writing', 'Writing', '/writing'], ['contact', 'Contact', '/contact']];
 const ICON = '<svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 
 const AVATAR = '<svg class="brand-avatar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false"><g><rect width="64" height="64" fill="#dbe7ee"/><rect x="25" y="44" width="14" height="12" rx="3" fill="#dba98a"/><path d="M4 66C5 55 14 52 25 50.5L32 56l7-5.5C50 52 59 55 60 66Z" fill="#a8cadb"/><path d="M25 50.5L32 58l-4.5 3.2-6.4-8.2Zm14 0L32 58l4.5 3.2 6.4-8.2Z" fill="#c4dce9" stroke="#8db3c7" stroke-width=".6" stroke-linejoin="round"/><ellipse cx="17.6" cy="31" rx="1.9" ry="3.3" fill="#e3b394"/><ellipse cx="46.4" cy="31" rx="1.9" ry="3.3" fill="#e3b394"/><ellipse cx="32" cy="30.5" rx="14.4" ry="16.2" fill="#efc3a4"/><path d="M20 36c.6 6 3 10 7 12.4M44 36c-.6 6-3 10-7 12.4" fill="none" stroke="#e3b090" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M17.4 31C14.8 18 20.4 7.2 31 6.2c11.6-1 18.6 7.4 15.8 24.8-.4-4.8-1.6-8.6-4-10.6-1.2-1.8-3.6-2.6-6.2-2.8-5-.4-10.2.2-13.2 2-2.4 1.6-4 5.4-5.6 11.4Z" fill="#171514"/><path d="M24 14.4c3.6-2.8 9.4-3.6 14.2-2.4M21 19c3-3.2 9.6-4.8 16.4-3.6M28.6 10c3.6-.8 7.4-.2 10.2 1.6" fill="none" stroke="#3a3532" stroke-width="1.1" stroke-linecap="round"/><path d="M17.8 30C17.4 41 20.8 50 32 53.2c11.2-3.2 14.6-12.2 14.2-23.2-1 5.4-3.8 8-7.8 8.6-2.4-1.5-10.4-1.5-12.8 0-4-.6-6.8-3.2-7.8-8.6Z" fill="#1b1817"/><path d="M26 46.6c2 1.4 4 1.8 6 1.8M36 46.2c1.4-.4 2.6-1 3.6-1.8" fill="none" stroke="#4a4543" stroke-width=".9" stroke-linecap="round" opacity=".8"/><ellipse cx="32" cy="41.8" rx="3.7" ry="1.15" fill="#cf8b84"/><path d="M22.6 25.4c2.4-1.8 5-2 7.2-.7M34.2 24.7c2.2-1.3 4.8-1.1 7.2.7" fill="none" stroke="#171514" stroke-width="2.1" stroke-linecap="round"/><path d="M24.4 28.9c1.5-1.4 3.7-1.4 5.2 0-1.5 1.1-3.7 1.1-5.2 0Zm10 0c1.5-1.4 3.7-1.4 5.2 0-1.5 1.1-3.7 1.1-5.2 0Z" fill="#2a1d17"/><path d="M32 29.8v4.8c-1.2.9-.6 1.7.1 1.9h2" fill="none" stroke="#d7a283" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
@@ -153,13 +153,12 @@ function footer() {
     '<ul class="footer-links"><li><a href="' + esc(LINKEDIN) + '" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="' + esc(GITHUB) + '" rel="me noopener" target="_blank">GitHub</a></li><li><a href="mailto:' + esc(EMAIL) + '">Email</a></li><li><a href="' + RESUME_URL + '" download rel="noopener">Resume</a></li><li><a href="/">Home</a></li></ul></div></footer>\n' +
     '<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Quick search" hidden></div>\n';
 }
-const SECTION_LINKS = [['/work', 'Work'], ['/about', 'How I work'], ['/experience', 'Experience'], ['/writing', 'Writing'], ['/contact', 'Contact']];
+const SECTION_LINKS = [['/work', 'Work'], ['/about', 'How I work'], ['/experience', 'Experience'], ['/certifications', 'Certifications'], ['/writing', 'Writing'], ['/contact', 'Contact']];
 function cmdkJson() {
   const items = [];
   SECTION_LINKS.forEach((s) => items.push({ label: s[1], href: s[0], group: 'Pages' }));
   if (projects.some((p) => /bank|remittance|wallet|credit|microfinance|AML|CFT|payment|payout|lending|loan/i.test(p.title))) items.push({ label: 'Fintech product management', href: '/fintech-product-management', group: 'Pages' });
   projects.forEach((p) => items.push({ label: p.title, href: p.url, group: 'Projects' }));
-  items.push({ label: 'Certifications', href: '/experience#certifications', group: 'Pages' });
   items.push({ label: 'LinkedIn', href: LINKEDIN, group: 'Links' });
   items.push({ label: 'GitHub', href: GITHUB, group: 'Links' });
   items.push({ label: 'Email ' + EMAIL, href: 'mailto:' + EMAIL, group: 'Links' });
@@ -358,10 +357,11 @@ function parts() {
     (c.skills && c.skills.length ? '<p class="cert-skills">' + c.skills.map((k) => '<span>' + esc(k) + '</span>').join('') + '</p>' : '') + '</div>' +
     (c.url ? '<a class="cert-verify" href="' + esc(c.url) + '" target="_blank" rel="noopener" aria-label="Verify ' + esc(c.name) + ' (opens the issuer page)">Verify<span aria-hidden="true"> \u2197</span></a>' : '') + '</li>';
   const certGroups = ['Product', 'Requirements and delivery', 'Technical', 'Security and workplace', 'Business and leadership'].filter((g) => CERTS.some((c) => c.group === g));
-  const certsHtml = '<section class="block container certs" id="certifications" aria-labelledby="certs-title"><h2 id="certs-title">Certifications</h2>' +
-    '<p class="section-sub">Product-led and technical product management courses taught me to start from the customer and talk with engineers on their terms. The requirements, estimation and Python courses sharpened how I write, size and check work; the rest widen how I see the business.</p>' +
+  const certsIntro = 'Product-led and technical product management courses taught me to start from the customer and talk with engineers on their terms. The requirements, estimation and Python courses sharpened how I write, size and check work; the rest widen how I see the business.';
+  const certsPageHtml = '<section class="block container certs" id="certifications" aria-label="Certifications">' +
     '<p class="cert-note">Where the issuer publishes a public page, the Verify link opens it. Other entries show the credential ID where one was given.</p>' +
     '<div class="cert-groups">' + certGroups.map((g) => '<div class="cert-group"><h3 class="cert-group-title">' + esc(g) + '</h3><ul class="cert-list">' + CERTS.filter((c) => c.group === g).sort((a, b) => Date.parse('1 ' + b.issued) - Date.parse('1 ' + a.issued)).map(certItem).join('') + '</ul></div>').join('') + '</div></section>\n';
+  const certsTeaser = '<section class="block container"><p class="cert-teaser">My certifications and trainings have their own page: <a href="/certifications">see all ' + CERTS.length + ', with verification links</a>.</p></section>\n';
 
   // ----- organisations worked with (logo where an official one is available, otherwise the name as text) -----
   const CLIENT_NAMES = ['AB Bank', 'Apon Bazaar', 'RevoGlobal', 'Gigly Tech', 'Monifly', 'Zoober Pay', 'TalkRemit', 'Celloscope', 'Brain Station 23', 'TS4U'];
@@ -382,6 +382,7 @@ function parts() {
     '<section class="block container" aria-labelledby="more-title"><h2 id="more-title">More</h2><ul class="plain-list plain-list--links">' +
     '<li><a href="/about"><span class="pl-title">How I work</span></a><p>My approach in seven stages, the five things I am used for, and the tools and domains I know.</p></li>' +
     '<li><a href="/experience"><span class="pl-title">Experience</span></a><p>Product Manager, Project Manager and earlier roles.</p></li>' +
+    '<li><a href="/certifications"><span class="pl-title">Certifications</span></a><p>Courses and credentials, with verification links.</p></li>' +
     '<li><a href="/writing"><span class="pl-title">Writing</span></a><p>Recent LinkedIn posts.</p></li>' +
     '<li><a href="/fintech-product-management"><span class="pl-title">Fintech</span></a><p>Banking, payments, lending and compliance projects, with case studies.</p></li>' +
     '<li><a href="/contact"><span class="pl-title">Contact</span></a><p>Email, LinkedIn and a message form.</p></li></ul></section>\n';
@@ -402,7 +403,7 @@ function parts() {
 
   // ----- /experience -----
   out['experience'] = sub('Experience', 'experience', 'Experience | ' + NAME, 'Product Manager, Project Manager and earlier roles, with responsibilities and key contributions.',
-    pageHead('Experience', sec('experience').subtitle) + '<section class="block container"><ol class="timeline">\n' + tl + '\n</ol></section>\n' + certsHtml + clientsHtml, 'experience');
+    pageHead('Experience', sec('experience').subtitle) + '<section class="block container"><ol class="timeline">\n' + tl + '\n</ol></section>\n' + certsTeaser + clientsHtml, 'experience');
 
   // ----- /about (how I work + expertise) -----
   out['about'] = sub('About', 'about', 'How I work | ' + NAME, 'My product and delivery approach in seven stages, what I am used for, and the domains and tools I know.',
@@ -414,6 +415,10 @@ function parts() {
   // ----- /writing -----
   out['writing'] = sub('Writing', 'writing', 'Writing | ' + NAME, 'Recent LinkedIn posts by Md Hasibul Hossain on product management, project management and delivery in fintech and healthtech.',
     pageHead('Writing', sec('blog').subtitle) + '<section class="block container"><p class="section-sub">Short posts I wrote on LinkedIn about product decisions, project delivery, and fintech and healthtech work.</p><ul class="post-list" id="post-list">\n' + posts + '\n</ul></section>\n', 'writing');
+
+  // ----- /certifications -----
+  out['certifications'] = sub('Certifications', 'certifications', 'Certifications | ' + NAME, 'Certifications and trainings of Md Hasibul Hossain: product management, requirements and delivery, Python and more, with issuer verification links.',
+    pageHead('Certifications', certsIntro) + certsPageHtml, 'certifications');
 
   // ----- /contact -----
   out['contact'] = sub('Contact', 'contact', 'Contact | ' + NAME, 'Email, LinkedIn and a message form for product and project management work in fintech, healthtech and AI.',
@@ -488,7 +493,7 @@ const pg = parts();
 const outputs = Object.keys(pg).map((k) => [k + '.html', pg[k]]);
 projects.forEach((p, i) => outputs.push(['work-' + p.slug + '.html', work(p, i)]));
 outputs.push(['404.html', notFound()]);
-const urls = [SITE + '/'].concat(['work', 'about', 'experience', 'writing', 'contact'].concat(pg['fintech-product-management'] ? ['fintech-product-management'] : []).map((k) => SITE + '/' + k), projects.map((p) => p.abs));
+const urls = [SITE + '/'].concat(['work', 'about', 'experience', 'certifications', 'writing', 'contact'].concat(pg['fintech-product-management'] ? ['fintech-product-management'] : []).map((k) => SITE + '/' + k), projects.map((p) => p.abs));
 outputs.push(['sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map((u, i) => '  <url><loc>' + esc(u) + '</loc><lastmod>' + TODAY + '</lastmod><changefreq>' + (i ? 'yearly' : 'monthly') + '</changefreq><priority>' + (i ? '0.7' : '1.0') + '</priority></url>').join('\n') + '\n</urlset>\n']);
 outputs.push(['robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + '/sitemap.xml\n']);
