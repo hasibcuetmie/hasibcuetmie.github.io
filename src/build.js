@@ -198,6 +198,7 @@ function head(o) {
     '<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">',
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
     (o.jsonld || []).map(jsonLd).join('\n'),
+    '<script>(function(){var p=location.pathname,q=location.search+location.hash,n=p.replace(/(^|\\/)index\\.html$/,"$1").replace(/\\.html$/,"");if(n!==p&&n!=="/404"){location.replace((n||"/")+q)}})();</script>',
     '<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>',
     '<script>window.__CFG=' + JSON.stringify({ url: cfg.url, key: cfg.key }) + ';</script>',
     '<script src="/site.js" defer></script>',
@@ -444,7 +445,7 @@ function work(p, i) {
 }
 
 function notFound() {
-  const body = '<section class="section"><div class="container prose"><p class="case-kicker">404</p><h1 class="case-title">Page not found</h1><p class="lead">That page does not exist. Try the home page or one of the case studies.</p><p><a class="btn btn-primary" href="/">Back to home</a></p>' +
+  const body = '<script>(function(){var p=location.pathname;if(p.length>1&&p.charAt(p.length-1)==="/"){location.replace(p.replace(/\\/+$/,"")+location.search+location.hash)}})();</script><section class="section"><div class="container prose"><p class="case-kicker">404</p><h1 class="case-title">Page not found</h1><p class="lead">That page does not exist. Try the home page or one of the case studies.</p><p><a class="btn btn-primary" href="/">Back to home</a></p>' +
     '<ul class="links">' + projects.map((p) => '<li><a href="' + p.url + '">' + esc(p.title) + '</a></li>').join('') + '</ul></div></section>\n';
   return page({ title: 'Page not found | ' + NAME, description: 'This page does not exist. Go back to the portfolio of ' + NAME + '.', noindex: true, canonical: '', ogAlt: NAME + ' portfolio', ogType: 'website', jsonld: [] }, body, '404');
 }
